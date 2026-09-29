@@ -1,6 +1,6 @@
 ﻿namespace BellissimiVini
 {
-    partial class Form1
+    partial class View
     {
         /// <summary>
         ///  Required designer variable.
@@ -28,13 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(View));
             btn_login = new Button();
             tbx_username = new TextBox();
             tbx_password = new TextBox();
             pictureBox1 = new PictureBox();
             btn_close = new Button();
-            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -47,7 +46,6 @@
             btn_login.TabIndex = 0;
             btn_login.Text = "se connecter";
             btn_login.UseVisualStyleBackColor = true;
-//            btn_login.Click += btn_login_Click;
             // 
             // tbx_username
             // 
@@ -57,7 +55,6 @@
             tbx_username.PlaceholderText = "Utilisateur";
             tbx_username.Size = new Size(309, 47);
             tbx_username.TabIndex = 1;
-//           tbx_username.TextChanged += tbx_username_TextChanged;
             // 
             // tbx_password
             // 
@@ -67,7 +64,6 @@
             tbx_password.PlaceholderText = "Mot de passe";
             tbx_password.Size = new Size(309, 47);
             tbx_password.TabIndex = 2;
-    //        tbx_password.TextChanged += tbx_password_TextChanged;
             // 
             // pictureBox1
             // 
@@ -86,32 +82,21 @@
             btn_close.TabIndex = 4;
             btn_close.Text = "Quitter";
             btn_close.UseVisualStyleBackColor = true;
-          //  btn_close.Click += btn_close_Click;
             // 
-            // button1
-            // 
-            button1.Location = new Point(586, 117);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 5;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
-          //  button1.Click += button1_Click;
-            // 
-            // Form1
+            // View
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             ClientSize = new Size(1684, 910);
-            Controls.Add(button1);
             Controls.Add(btn_close);
             Controls.Add(tbx_password);
             Controls.Add(tbx_username);
             Controls.Add(btn_login);
             Controls.Add(pictureBox1);
-            Name = "Form1";
-            Text = "Form1";
+            Name = "View";
+            Text = "View";
+            Load += View_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -124,6 +109,5 @@
         private TextBox tbx_password;
         private PictureBox pictureBox1;
         private Button btn_close;
-        private Button button1;
     }
 }

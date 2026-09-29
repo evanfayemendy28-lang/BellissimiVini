@@ -87,7 +87,6 @@
             btn_stock.TabIndex = 4;
             btn_stock.Text = "Stock";
             btn_stock.UseVisualStyleBackColor = true;
-            btn_stock.Click += btn_stock_Click;
             // 
             // btn_close
             // 
@@ -97,7 +96,6 @@
             btn_close.TabIndex = 5;
             btn_close.Text = "Quitter";
             btn_close.UseVisualStyleBackColor = true;
-            btn_close.Click += btn_close_Click;
             // 
             // Model
             // 
@@ -113,6 +111,7 @@
             Controls.Add(pictureBox1);
             Name = "Model";
             Text = "Model";
+            Load += Model_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
