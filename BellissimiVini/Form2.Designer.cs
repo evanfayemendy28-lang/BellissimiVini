@@ -1,0 +1,129 @@
+﻿namespace BellissimiVini
+{
+    partial class Model
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Model));
+            pictureBox1 = new PictureBox();
+            btn_statistic = new Button();
+            btn_gestion = new Button();
+            btn_export = new Button();
+            btn_stock = new Button();
+            btn_close = new Button();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            SuspendLayout();
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackColor = SystemColors.ControlLight;
+            pictureBox1.ErrorImage = null;
+            pictureBox1.Location = new Point(290, 12);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(426, 907);
+            pictureBox1.TabIndex = 0;
+            pictureBox1.TabStop = false;
+            // 
+            // btn_statistic
+            // 
+            btn_statistic.Font = new Font("Segoe UI", 22F);
+            btn_statistic.Location = new Point(316, 84);
+            btn_statistic.Name = "btn_statistic";
+            btn_statistic.Size = new Size(369, 57);
+            btn_statistic.TabIndex = 1;
+            btn_statistic.Text = "Statistique";
+            btn_statistic.UseVisualStyleBackColor = true;
+            // 
+            // btn_gestion
+            // 
+            btn_gestion.Font = new Font("Segoe UI", 22F);
+            btn_gestion.Location = new Point(316, 258);
+            btn_gestion.Name = "btn_gestion";
+            btn_gestion.Size = new Size(369, 57);
+            btn_gestion.TabIndex = 2;
+            btn_gestion.Text = "Gestion de la cave";
+            btn_gestion.UseVisualStyleBackColor = true;
+            // 
+            // btn_export
+            // 
+            btn_export.Font = new Font("Segoe UI", 22F);
+            btn_export.Location = new Point(316, 464);
+            btn_export.Name = "btn_export";
+            btn_export.Size = new Size(369, 57);
+            btn_export.TabIndex = 3;
+            btn_export.Text = "Export des données";
+            btn_export.UseVisualStyleBackColor = true;
+            // 
+            // btn_stock
+            // 
+            btn_stock.Font = new Font("Segoe UI", 22F);
+            btn_stock.Location = new Point(316, 665);
+            btn_stock.Name = "btn_stock";
+            btn_stock.Size = new Size(369, 57);
+            btn_stock.TabIndex = 4;
+            btn_stock.Text = "Stock";
+            btn_stock.UseVisualStyleBackColor = true;
+            btn_stock.Click += btn_stock_Click;
+            // 
+            // btn_close
+            // 
+            btn_close.Location = new Point(25, 14);
+            btn_close.Name = "btn_close";
+            btn_close.Size = new Size(75, 23);
+            btn_close.TabIndex = 5;
+            btn_close.Text = "Quitter";
+            btn_close.UseVisualStyleBackColor = true;
+            btn_close.Click += btn_close_Click;
+            // 
+            // Model
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
+            ClientSize = new Size(1684, 931);
+            Controls.Add(btn_close);
+            Controls.Add(btn_stock);
+            Controls.Add(btn_export);
+            Controls.Add(btn_gestion);
+            Controls.Add(btn_statistic);
+            Controls.Add(pictureBox1);
+            Name = "Model";
+            Text = "Model";
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private PictureBox pictureBox1;
+        private Button btn_statistic;
+        private Button btn_gestion;
+        private Button btn_export;
+        private Button btn_stock;
+        private Button btn_close;
+    }
+}
