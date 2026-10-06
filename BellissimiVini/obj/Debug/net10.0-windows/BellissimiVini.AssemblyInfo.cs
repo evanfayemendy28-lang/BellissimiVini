@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BellissimiVini")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a61acc89973caad81e28234e442b43da15a6da1c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2bbe7d11693ebae0ae83e9f94e20cd7eac37318c")]
 [assembly: System.Reflection.AssemblyProductAttribute("BellissimiVini")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BellissimiVini")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

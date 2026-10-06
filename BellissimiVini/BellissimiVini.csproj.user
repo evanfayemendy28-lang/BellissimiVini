@@ -4,6 +4,9 @@
     <Compile Update="model\Form2.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="model\UserControl1.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Update="viewmodel\stock.cs">
       <SubType>Form</SubType>
     </Compile>
