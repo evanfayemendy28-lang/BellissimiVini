@@ -31,10 +31,8 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(StockView));
             label1 = new Label();
             btn_close = new Button();
-            comboBox1 = new ComboBox();
+            btn_back = new Button();
             groupBox1 = new GroupBox();
-            panel1 = new Panel();
-            groupBox1.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -49,39 +47,32 @@
             // 
             // btn_close
             // 
-            btn_close.Font = new Font("Segoe UI", 22F);
+            btn_close.Font = new Font("Segoe UI", 16F);
             btn_close.Location = new Point(12, 12);
             btn_close.Name = "btn_close";
             btn_close.Size = new Size(120, 53);
             btn_close.TabIndex = 1;
-            btn_close.Text = "quitter";
+            btn_close.Text = "Quitter";
             btn_close.UseVisualStyleBackColor = true;
             // 
-            // comboBox1
+            // btn_back
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(31, 124);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(121, 23);
-            comboBox1.TabIndex = 2;
+            btn_back.Font = new Font("Segoe UI", 16F);
+            btn_back.Location = new Point(138, 12);
+            btn_back.Name = "btn_back";
+            btn_back.Size = new Size(120, 53);
+            btn_back.TabIndex = 2;
+            btn_back.Text = "Retour";
+            btn_back.UseVisualStyleBackColor = true;
             // 
             // groupBox1
             // 
-            groupBox1.Controls.Add(panel1);
-            groupBox1.Controls.Add(comboBox1);
             groupBox1.Location = new Point(12, 201);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(1656, 719);
             groupBox1.TabIndex = 3;
             groupBox1.TabStop = false;
             groupBox1.Text = "groupBox1";
-            // 
-            // panel1
-            // 
-            panel1.Location = new Point(31, 178);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(777, 502);
-            panel1.TabIndex = 3;
             // 
             // StockView
             // 
@@ -90,12 +81,12 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             ClientSize = new Size(1680, 932);
             Controls.Add(groupBox1);
+            Controls.Add(btn_back);
             Controls.Add(btn_close);
             Controls.Add(label1);
             Name = "StockView";
             Text = "Stock";
             Load += stock_Load;
-            groupBox1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -104,8 +95,7 @@
 
         private Label label1;
         private Button btn_close;
-        private ComboBox comboBox1;
+        private Button btn_back;
         private GroupBox groupBox1;
-        private Panel panel1;
     }
 }

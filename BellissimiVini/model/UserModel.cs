@@ -7,15 +7,8 @@ public sealed class UserModel
 {
     public async Task<User?> AuthenticateAsync(string username, string password)
     {
-        const string connectionString =
-            "Server=172.16.119.142;" +
-            "Port=3306;" +
-            "Database=test;" +
-            "Uid=application;" +
-            "Pwd=motdepasse;";
-
         const string sql = "SELECT Id_Utilisateur , email AS username FROM Utilisateur WHERE email = @username AND mot_de_passe = @password LIMIT 1";
-        await using var connection = new MySqlConnection(connectionString);
+        await using var connection = DatabaseConnection.Create();
         await connection.OpenAsync();
 
         await using var command = new MySqlCommand(sql, connection);

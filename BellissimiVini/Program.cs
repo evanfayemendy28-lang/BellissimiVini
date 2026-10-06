@@ -17,7 +17,11 @@ namespace BellissimiVini
 
             var userModel = new UserModel();
             var loginViewModel = new LoginViewModel(userModel);
-            Application.Run(new View(loginViewModel));
+            var bouteilleModel = new BouteilleModel();
+            var stockViewModel = new StockViewModel(bouteilleModel);
+            Func<MainMenuView> mainMenuViewFactory = () => new MainMenuView(stockViewModel);
+
+            Application.Run(new View(loginViewModel, mainMenuViewFactory));
         }
     }
 }

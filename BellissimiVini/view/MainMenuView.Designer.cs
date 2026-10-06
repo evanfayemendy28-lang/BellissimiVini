@@ -42,16 +42,16 @@
             // 
             pictureBox1.BackColor = SystemColors.ControlLight;
             pictureBox1.ErrorImage = null;
-            pictureBox1.Location = new Point(290, 12);
+            pictureBox1.Location = new Point(608, 12);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(426, 907);
+            pictureBox1.Size = new Size(447, 907);
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
             // 
             // btn_statistic
             // 
             btn_statistic.Font = new Font("Segoe UI", 22F);
-            btn_statistic.Location = new Point(316, 84);
+            btn_statistic.Location = new Point(641, 67);
             btn_statistic.Name = "btn_statistic";
             btn_statistic.Size = new Size(369, 57);
             btn_statistic.TabIndex = 1;
@@ -61,7 +61,7 @@
             // btn_gestion
             // 
             btn_gestion.Font = new Font("Segoe UI", 22F);
-            btn_gestion.Location = new Point(316, 258);
+            btn_gestion.Location = new Point(641, 200);
             btn_gestion.Name = "btn_gestion";
             btn_gestion.Size = new Size(369, 57);
             btn_gestion.TabIndex = 2;
@@ -71,7 +71,7 @@
             // btn_export
             // 
             btn_export.Font = new Font("Segoe UI", 22F);
-            btn_export.Location = new Point(316, 464);
+            btn_export.Location = new Point(641, 342);
             btn_export.Name = "btn_export";
             btn_export.Size = new Size(369, 57);
             btn_export.TabIndex = 3;
@@ -81,7 +81,7 @@
             // btn_stock
             // 
             btn_stock.Font = new Font("Segoe UI", 22F);
-            btn_stock.Location = new Point(316, 665);
+            btn_stock.Location = new Point(641, 486);
             btn_stock.Name = "btn_stock";
             btn_stock.Size = new Size(369, 57);
             btn_stock.TabIndex = 4;
@@ -91,9 +91,10 @@
             // 
             // btn_close
             // 
+            btn_close.Font = new Font("Segoe UI", 16F);
             btn_close.Location = new Point(25, 14);
             btn_close.Name = "btn_close";
-            btn_close.Size = new Size(75, 23);
+            btn_close.Size = new Size(105, 44);
             btn_close.TabIndex = 5;
             btn_close.Text = "Quitter";
             btn_close.UseVisualStyleBackColor = true;

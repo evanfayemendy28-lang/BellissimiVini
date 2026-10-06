@@ -6,13 +6,16 @@ namespace BellissimiVini;
 public partial class View : Form
 {
     private readonly LoginViewModel _viewModel;
+    private readonly Func<MainMenuView> _mainMenuViewFactory;
     private MainMenuView? _mainMenuView;
 
-    public View(LoginViewModel viewModel)
+    public View(LoginViewModel viewModel, Func<MainMenuView> mainMenuViewFactory)
     {
         InitializeComponent();
 
         _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
+        _mainMenuViewFactory = mainMenuViewFactory
+            ?? throw new ArgumentNullException(nameof(mainMenuViewFactory));
         tbx_password.UseSystemPasswordChar = true;
 
         var statusLabel = new Label
@@ -36,7 +39,6 @@ public partial class View : Form
         _viewModel.LoginCommand.CanExecuteChanged += (_, _) =>
             btn_login.Enabled = _viewModel.LoginCommand.CanExecute(null);
         btn_login.Click += (_, _) => _viewModel.LoginCommand.Execute(null);
-        btn_close.Click += (_, _) => Close();
         _viewModel.PropertyChanged += ViewModel_PropertyChanged;
     }
 
@@ -50,7 +52,7 @@ public partial class View : Form
             return;
         }
 
-        _mainMenuView = new MainMenuView();
+        _mainMenuView = _mainMenuViewFactory();
         _mainMenuView.FormClosed += (_, _) => Close();
         Hide();
         _mainMenuView.Show();
@@ -62,6 +64,6 @@ public partial class View : Form
 
     private void btn_close_Click(object sender, EventArgs e)
     {
-
+        Application.Exit();
     }
 }
