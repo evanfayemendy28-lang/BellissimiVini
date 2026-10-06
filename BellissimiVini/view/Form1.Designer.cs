@@ -82,6 +82,7 @@
             btn_close.TabIndex = 4;
             btn_close.Text = "Quitter";
             btn_close.UseVisualStyleBackColor = true;
+            btn_close.Click += btn_close_Click;
             // 
             // View
             // 

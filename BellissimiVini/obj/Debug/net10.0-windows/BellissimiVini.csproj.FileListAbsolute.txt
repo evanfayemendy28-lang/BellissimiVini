@@ -32,8 +32,8 @@ D:\users\fayemendy\source\repos\BellissimiVini\BellissimiVini\bin\Debug\net10.0-
 D:\users\fayemendy\source\repos\BellissimiVini\BellissimiVini\bin\Debug\net10.0-windows\runtimes\win-x64\native\krbcc64.dll
 D:\users\fayemendy\source\repos\BellissimiVini\BellissimiVini\obj\Debug\net10.0-windows\BellissimiVini.csproj.AssemblyReference.cache
 D:\users\fayemendy\source\repos\BellissimiVini\BellissimiVini\obj\Debug\net10.0-windows\BellissimiVini.View.resources
-D:\users\fayemendy\source\repos\BellissimiVini\BellissimiVini\obj\Debug\net10.0-windows\BellissimiVini.Model.resources
-D:\users\fayemendy\source\repos\BellissimiVini\BellissimiVini\obj\Debug\net10.0-windows\BellissimiVini.ViewModel.resources
 D:\users\fayemendy\source\repos\BellissimiVini\BellissimiVini\obj\Debug\net10.0-windows\BellissimiVini.sourcelink.json
 D:\users\fayemendy\source\repos\BellissimiVini\BellissimiVini\bin\Debug\net10.0-windows\CommunityToolkit.Mvvm.dll
-D:\users\fayemendy\source\repos\BellissimiVini\BellissimiVini\obj\Debug\net10.0-windows\BellissimiVini.model.UserControl1.resources
+D:\users\fayemendy\source\repos\BellissimiVini\BellissimiVini\obj\Debug\net10.0-windows\BellissimiVini.StockView.resources
+D:\users\fayemendy\source\repos\BellissimiVini\BellissimiVini\obj\Debug\net10.0-windows\BellissimiVini.MainMenuView.resources
+D:\users\fayemendy\source\repos\BellissimiVini\BellissimiVini\obj\Debug\net10.0-windows\BellissimiVini.UserControl1.resources

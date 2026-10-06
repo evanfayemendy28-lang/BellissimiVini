@@ -1,6 +1,6 @@
 ﻿namespace BellissimiVini
 {
-    partial class ViewModel
+    partial class StockView
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ViewModel));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(StockView));
             label1 = new Label();
             btn_close = new Button();
             comboBox1 = new ComboBox();
@@ -83,7 +83,7 @@
             panel1.Size = new Size(777, 502);
             panel1.TabIndex = 3;
             // 
-            // ViewModel
+            // StockView
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -92,8 +92,8 @@
             Controls.Add(groupBox1);
             Controls.Add(btn_close);
             Controls.Add(label1);
-            Name = "ViewModel";
-            Text = "ViewModel";
+            Name = "StockView";
+            Text = "Stock";
             Load += stock_Load;
             groupBox1.ResumeLayout(false);
             ResumeLayout(false);

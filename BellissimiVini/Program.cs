@@ -1,3 +1,6 @@
+using BellissimiVini.Models;
+using BellissimiVini.ViewModels;
+
 namespace BellissimiVini
 {
     internal static class Program
@@ -11,7 +14,10 @@ namespace BellissimiVini
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new View());
+
+            var userModel = new UserModel();
+            var loginViewModel = new LoginViewModel(userModel);
+            Application.Run(new View(loginViewModel));
         }
     }
 }

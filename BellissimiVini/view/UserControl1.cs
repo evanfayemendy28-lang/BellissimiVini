@@ -6,7 +6,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
-namespace BellissimiVini.model
+namespace BellissimiVini
 {
     public partial class UserControl1 : UserControl
     {

@@ -1,4 +1,4 @@
-﻿namespace BellissimiVini.model
+namespace BellissimiVini
 {
     partial class UserControl1
     {
@@ -35,3 +35,4 @@
         #endregion
     }
 }
+

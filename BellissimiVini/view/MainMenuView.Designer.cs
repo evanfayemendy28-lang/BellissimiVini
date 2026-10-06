@@ -1,6 +1,6 @@
 ﻿namespace BellissimiVini
 {
-    partial class Model
+    partial class MainMenuView
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Model));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainMenuView));
             pictureBox1 = new PictureBox();
             btn_statistic = new Button();
             btn_gestion = new Button();
@@ -87,6 +87,7 @@
             btn_stock.TabIndex = 4;
             btn_stock.Text = "Stock";
             btn_stock.UseVisualStyleBackColor = true;
+            btn_stock.Click += btn_stock_Click;
             // 
             // btn_close
             // 
@@ -97,7 +98,7 @@
             btn_close.Text = "Quitter";
             btn_close.UseVisualStyleBackColor = true;
             // 
-            // Model
+            // MainMenuView
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -109,9 +110,9 @@
             Controls.Add(btn_gestion);
             Controls.Add(btn_statistic);
             Controls.Add(pictureBox1);
-            Name = "Model";
-            Text = "Model";
-            Load += Model_Load;
+            Name = "MainMenuView";
+            Text = "Menu principal";
+            Load += MainMenuView_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
