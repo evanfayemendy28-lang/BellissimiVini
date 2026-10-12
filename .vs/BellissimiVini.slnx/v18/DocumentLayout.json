@@ -1,12 +1,69 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "D:\\users\\fayemendy\\source\\repos\\BellissimiVini\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{82E099E5-0F57-26A0-34B1-E8365E20CD96}|BellissimiVini\\BellissimiVini.csproj|d:\\users\\fayemendy\\source\\repos\\bellissimivini\\bellissimivini\\view\\stockview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{82E099E5-0F57-26A0-34B1-E8365E20CD96}|BellissimiVini\\BellissimiVini.csproj|solutionrelative:bellissimivini\\view\\stockview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{82E099E5-0F57-26A0-34B1-E8365E20CD96}|BellissimiVini\\BellissimiVini.csproj|d:\\users\\fayemendy\\source\\repos\\bellissimivini\\bellissimivini\\view\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{82E099E5-0F57-26A0-34B1-E8365E20CD96}|BellissimiVini\\BellissimiVini.csproj|solutionrelative:bellissimivini\\view\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{82E099E5-0F57-26A0-34B1-E8365E20CD96}|BellissimiVini\\BellissimiVini.csproj|d:\\users\\fayemendy\\source\\repos\\bellissimivini\\bellissimivini\\view\\stockview.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{82E099E5-0F57-26A0-34B1-E8365E20CD96}|BellissimiVini\\BellissimiVini.csproj|solutionrelative:bellissimivini\\view\\stockview.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "StockView.cs [Conception]",
+              "DocumentMoniker": "D:\\users\\fayemendy\\source\\repos\\BellissimiVini\\BellissimiVini\\view\\StockView.cs",
+              "RelativeDocumentMoniker": "BellissimiVini\\view\\StockView.cs",
+              "ToolTip": "D:\\users\\fayemendy\\source\\repos\\BellissimiVini\\BellissimiVini\\view\\StockView.cs [Conception]",
+              "RelativeToolTip": "BellissimiVini\\view\\StockView.cs [Conception]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-12T07:32:06.345Z",
+              "EditorCaption": " [Conception]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Form1.cs [Conception]",
+              "DocumentMoniker": "D:\\users\\fayemendy\\source\\repos\\BellissimiVini\\BellissimiVini\\view\\Form1.cs",
+              "RelativeDocumentMoniker": "BellissimiVini\\view\\Form1.cs",
+              "ToolTip": "D:\\users\\fayemendy\\source\\repos\\BellissimiVini\\BellissimiVini\\view\\Form1.cs [Conception]",
+              "RelativeToolTip": "BellissimiVini\\view\\Form1.cs [Conception]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-12T07:32:02.982Z",
+              "EditorCaption": " [Conception]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "StockView.Designer.cs",
+              "DocumentMoniker": "D:\\users\\fayemendy\\source\\repos\\BellissimiVini\\BellissimiVini\\view\\StockView.Designer.cs",
+              "RelativeDocumentMoniker": "BellissimiVini\\view\\StockView.Designer.cs",
+              "ToolTip": "D:\\users\\fayemendy\\source\\repos\\BellissimiVini\\BellissimiVini\\view\\StockView.Designer.cs",
+              "RelativeToolTip": "BellissimiVini\\view\\StockView.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-12T07:31:32.064Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }
