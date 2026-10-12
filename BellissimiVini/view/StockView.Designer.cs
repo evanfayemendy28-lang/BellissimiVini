@@ -80,7 +80,7 @@
             // 
             // button1
             // 
-            button1.Location = new Point(674, 172);
+            button1.Location = new Point(661, 172);
             button1.Name = "button1";
             button1.Size = new Size(75, 23);
             button1.TabIndex = 4;
@@ -90,7 +90,7 @@
             // comboBox1
             // 
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(409, 173);
+            comboBox1.Location = new Point(448, 173);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(193, 23);
             comboBox1.TabIndex = 5;
@@ -105,9 +105,9 @@
             // comboBox2
             // 
             comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(228, 173);
+            comboBox2.Location = new Point(234, 173);
             comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(175, 23);
+            comboBox2.Size = new Size(193, 23);
             comboBox2.TabIndex = 7;
             // 
             // StockView
