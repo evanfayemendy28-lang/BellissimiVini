@@ -66,4 +66,5 @@ public partial class View : Form
     {
         Application.Exit();
     }
+
 }

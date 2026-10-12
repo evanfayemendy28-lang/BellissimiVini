@@ -55,6 +55,7 @@
             tbx_username.PlaceholderText = "Utilisateur";
             tbx_username.Size = new Size(309, 47);
             tbx_username.TabIndex = 1;
+//            tbx_username.TextChanged += tbx_username_TextChanged;
             // 
             // tbx_password
             // 
