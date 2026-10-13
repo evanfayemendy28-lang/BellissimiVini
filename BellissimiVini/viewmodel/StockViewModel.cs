@@ -11,8 +11,20 @@ public partial class StockViewModel : ObservableObject
 
     public StockViewModel(BouteilleModel bouteilleModel)
     {
-        _bouteilleModel = bouteilleModel;
+        _bouteilleModel = bouteilleModel ?? throw new ArgumentNullException(nameof(bouteilleModel));
     }
+
+    public IReadOnlyList<string> SearchFields { get; } =
+    [
+        "Tous les champs",
+        "Identifiant",
+        "Code-barres",
+        "Nom",
+        "Description",
+        "Prix",
+        "Région",
+        "Types"
+    ];
 
     [ObservableProperty]
     private ObservableCollection<Bouteille> bouteilles = new();
@@ -21,19 +33,68 @@ public partial class StockViewModel : ObservableObject
     private string statusMessage = string.Empty;
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(LoadBouteillesCommand))]
+    [NotifyCanExecuteChangedFor(nameof(SearchCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ResetSearchCommand))]
     private bool isLoading;
 
-    [RelayCommand]
+    [ObservableProperty]
+    private string searchKeyword = string.Empty;
+
+    [ObservableProperty]
+    private string selectedSearchField = "Tous les champs";
+
+    [RelayCommand(CanExecute = nameof(CanLoad))]
     private async Task LoadBouteillesAsync()
     {
+        await LoadAsync(
+            () => _bouteilleModel.GetAllAsync(),
+            "Chargement des bouteilles…",
+            count => $"{count} bouteille(s) dans le stock.");
+    }
+
+    [RelayCommand(CanExecute = nameof(CanSearch))]
+    private async Task SearchAsync()
+    {
+        if (string.IsNullOrWhiteSpace(SearchKeyword))
+        {
+            await LoadBouteillesAsync();
+            return;
+        }
+
+        await LoadAsync(
+            () => _bouteilleModel.SearchAsync(SearchKeyword.Trim(), SelectedSearchField),
+            "Recherche en cours…",
+            count => $"{count} résultat(s)."
+        );
+    }
+
+    [RelayCommand(CanExecute = nameof(CanLoad))]
+    private async Task ResetSearchAsync()
+    {
+        SearchKeyword = string.Empty;
+        SelectedSearchField = SearchFields[0];
+        await LoadBouteillesAsync();
+    }
+
+    private bool CanLoad() => !IsLoading;
+
+    private bool CanSearch() => !IsLoading
+        && SearchFields.Contains(SelectedSearchField, StringComparer.Ordinal);
+
+    private async Task LoadAsync(
+        Func<Task<IReadOnlyList<Bouteille>>> load,
+        string loadingMessage,
+        Func<int, string> successMessage)
+    {
         IsLoading = true;
-        StatusMessage = "Chargement des bouteilles…";
+        StatusMessage = loadingMessage;
 
         try
         {
-            Bouteilles = new ObservableCollection<Bouteille>(
-                await _bouteilleModel.GetAllAsync());
-            StatusMessage = $"{Bouteilles.Count} bouteille(s) dans le stock.";
+            var result = await load();
+            Bouteilles = new ObservableCollection<Bouteille>(result);
+            StatusMessage = successMessage(Bouteilles.Count);
         }
         catch (Exception exception)
         {

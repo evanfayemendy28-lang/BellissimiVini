@@ -1,4 +1,5 @@
 using MySql.Data.MySqlClient;
+using DatabaseConnection = BellissimiVini.model.DatabaseConnection;
 
 namespace BellissimiVini.Models;
 

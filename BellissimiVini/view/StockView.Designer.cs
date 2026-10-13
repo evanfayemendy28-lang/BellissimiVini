@@ -33,10 +33,11 @@
             btn_close = new Button();
             btn_back = new Button();
             groupBox1 = new GroupBox();
-            button1 = new Button();
-            comboBox1 = new ComboBox();
-            textBox1 = new TextBox();
-            comboBox2 = new ComboBox();
+            bouton_recherche = new Button();
+            bouton_effacer = new Button();
+            comboBox_Trie = new ComboBox();
+            textBox_recherche = new TextBox();
+            comboBox_Type = new ComboBox();
             SuspendLayout();
             // 
             // label1
@@ -78,37 +79,50 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "groupBox1";
             // 
-            // button1
+            // bouton_recherche
             // 
-            button1.Location = new Point(661, 172);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 4;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
+            bouton_recherche.Location = new Point(661, 172);
+            bouton_recherche.Name = "bouton_recherche";
+            bouton_recherche.Size = new Size(75, 23);
+            bouton_recherche.TabIndex = 4;
+            bouton_recherche.Text = "recherche";
+            bouton_recherche.UseVisualStyleBackColor = true;
+            bouton_recherche.Click += bouton_recherche_Click;
             // 
-            // comboBox1
+            // bouton_effacer
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(448, 173);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(193, 23);
-            comboBox1.TabIndex = 5;
+            bouton_effacer.Location = new Point(747, 172);
+            bouton_effacer.Name = "bouton_effacer";
+            bouton_effacer.Size = new Size(75, 23);
+            bouton_effacer.TabIndex = 8;
+            bouton_effacer.Text = "Effacer";
+            bouton_effacer.UseVisualStyleBackColor = true;
+            bouton_effacer.Click += bouton_effacer_Click;
             // 
-            // textBox1
+            // comboBox_Trie
             // 
-            textBox1.Location = new Point(12, 173);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(201, 23);
-            textBox1.TabIndex = 6;
+            comboBox_Trie.FormattingEnabled = true;
+            comboBox_Trie.Location = new Point(448, 173);
+            comboBox_Trie.Name = "comboBox_Trie";
+            comboBox_Trie.Size = new Size(193, 23);
+            comboBox_Trie.TabIndex = 5;
             // 
-            // comboBox2
+            // textBox_recherche
             // 
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(234, 173);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(193, 23);
-            comboBox2.TabIndex = 7;
+            textBox_recherche.Location = new Point(12, 173);
+            textBox_recherche.Name = "textBox_recherche";
+            textBox_recherche.Size = new Size(201, 23);
+            textBox_recherche.TabIndex = 6;
+            textBox_recherche.TextChanged += textBox_recherche_TextChanged;
+            // 
+            // comboBox_Type
+            // 
+            comboBox_Type.FormattingEnabled = true;
+            comboBox_Type.Location = new Point(234, 173);
+            comboBox_Type.Name = "comboBox_Type";
+            comboBox_Type.Size = new Size(193, 23);
+            comboBox_Type.TabIndex = 7;
+            comboBox_Type.SelectedIndexChanged += comboBox_Type_SelectedIndexChanged;
             // 
             // StockView
             // 
@@ -116,11 +130,12 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             ClientSize = new Size(1680, 932);
-            Controls.Add(comboBox2);
-            Controls.Add(textBox1);
-            Controls.Add(comboBox1);
-            Controls.Add(button1);
+            Controls.Add(comboBox_Type);
+            Controls.Add(textBox_recherche);
+            Controls.Add(comboBox_Trie);
+            Controls.Add(bouton_recherche);
             Controls.Add(groupBox1);
+            Controls.Add(bouton_effacer);
             Controls.Add(btn_back);
             Controls.Add(btn_close);
             Controls.Add(label1);
@@ -137,9 +152,10 @@
         private Button btn_close;
         private Button btn_back;
         private GroupBox groupBox1;
-        private Button button1;
-        private ComboBox comboBox1;
-        private TextBox textBox1;
-        private ComboBox comboBox2;
+        private Button bouton_recherche;
+        private Button bouton_effacer;
+        private ComboBox comboBox_Trie;
+        private TextBox textBox_recherche;
+        private ComboBox comboBox_Type;
     }
 }

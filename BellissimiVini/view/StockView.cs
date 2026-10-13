@@ -117,6 +117,34 @@ public partial class StockView : Form
 
     private async void stock_Load(object sender, EventArgs e)
     {
+        comboBox_Type.DataSource = _viewModel.SearchFields;
+        comboBox_Type.SelectedIndex = 0;
         await _viewModel.LoadBouteillesCommand.ExecuteAsync(null);
+    }
+
+    private void comboBox_Type_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (comboBox_Type.SelectedItem is string selectedField)
+        {
+            _viewModel.SelectedSearchField = selectedField;
+        }
+    }
+
+    private void textBox_recherche_TextChanged(object sender, EventArgs e)
+    {
+        _viewModel.SearchKeyword = textBox_recherche.Text;
+    }
+
+    private async void bouton_recherche_Click(object sender, EventArgs e)
+    {
+        await _viewModel.SearchCommand.ExecuteAsync(null);
+    }
+
+    private async void bouton_effacer_Click(object sender, EventArgs e)
+    {
+        textBox_recherche.Clear();
+        comboBox_Type.SelectedIndex = 0;
+        comboBox_Trie.SelectedIndex = -1;
+        await _viewModel.ResetSearchCommand.ExecuteAsync(null);
     }
 }
