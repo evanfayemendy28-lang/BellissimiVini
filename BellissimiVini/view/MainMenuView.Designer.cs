@@ -113,7 +113,7 @@
             Controls.Add(pictureBox1);
             Name = "MainMenuView";
             Text = "Menu principal";
-            Load += MainMenuView_Load;
+//            Load += MainMenuView_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }

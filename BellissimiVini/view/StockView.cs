@@ -10,6 +10,7 @@ public partial class StockView : Form
     public StockView(StockViewModel viewModel)
     {
         InitializeComponent();
+
         modeleVue = viewModel;
 
         modeleVue.PropertyChanged += ModeleVue_PropertyChanged;
