@@ -33,11 +33,22 @@
             btn_close = new Button();
             btn_back = new Button();
             groupBox1 = new GroupBox();
+            tableauBouteilles = new DataGridView();
+            colonneIdentifiant = new DataGridViewTextBoxColumn();
+            colonneCodeBarres = new DataGridViewTextBoxColumn();
+            colonneDateEntree = new DataGridViewTextBoxColumn();
+            colonneNom = new DataGridViewTextBoxColumn();
+            colonneDescription = new DataGridViewTextBoxColumn();
+            colonnePrix = new DataGridViewTextBoxColumn();
+            colonneRegion = new DataGridViewTextBoxColumn();
+            colonneTypes = new DataGridViewTextBoxColumn();
+            messageStatut = new Label();
             bouton_recherche = new Button();
             bouton_effacer = new Button();
             comboBox_Trie = new ComboBox();
             textBox_recherche = new TextBox();
             comboBox_Type = new ComboBox();
+            ((System.ComponentModel.ISupportInitialize)tableauBouteilles).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -77,7 +88,86 @@
             groupBox1.Size = new Size(1656, 719);
             groupBox1.TabIndex = 3;
             groupBox1.TabStop = false;
-            groupBox1.Text = "groupBox1";
+            groupBox1.Text = "Bouteilles";
+            groupBox1.Controls.Add(tableauBouteilles);
+            //
+            // tableauBouteilles
+            //
+            tableauBouteilles.AllowUserToAddRows = false;
+            tableauBouteilles.AllowUserToDeleteRows = false;
+            tableauBouteilles.AutoGenerateColumns = false;
+            tableauBouteilles.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            tableauBouteilles.Columns.AddRange(new DataGridViewColumn[]
+            {
+                colonneIdentifiant,
+                colonneCodeBarres,
+                colonneDateEntree,
+                colonneNom,
+                colonneDescription,
+                colonnePrix,
+                colonneRegion,
+                colonneTypes
+            });
+            tableauBouteilles.Dock = DockStyle.Fill;
+            tableauBouteilles.ReadOnly = true;
+            tableauBouteilles.RowHeadersVisible = false;
+            tableauBouteilles.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            tableauBouteilles.MultiSelect = false;
+            tableauBouteilles.Name = "tableauBouteilles";
+            tableauBouteilles.TabIndex = 0;
+            //
+            // colonnes du tableau
+            //
+            colonneIdentifiant.DataPropertyName = "Id_Bouteille";
+            colonneIdentifiant.HeaderText = "Identifiant";
+            colonneIdentifiant.FillWeight = 12;
+            colonneIdentifiant.Name = "colonneIdentifiant";
+
+            colonneCodeBarres.DataPropertyName = "CodeBarre";
+            colonneCodeBarres.HeaderText = "Code-barres";
+            colonneCodeBarres.FillWeight = 20;
+            colonneCodeBarres.Name = "colonneCodeBarres";
+
+            colonneDateEntree.DataPropertyName = "DateEntree";
+            colonneDateEntree.HeaderText = "Date d’entrée";
+            colonneDateEntree.DefaultCellStyle.Format = "dd/MM/yyyy";
+            colonneDateEntree.FillWeight = 18;
+            colonneDateEntree.Name = "colonneDateEntree";
+
+            colonneNom.DataPropertyName = "Nom";
+            colonneNom.HeaderText = "Nom";
+            colonneNom.FillWeight = 22;
+            colonneNom.Name = "colonneNom";
+
+            colonneDescription.DataPropertyName = "Description";
+            colonneDescription.HeaderText = "Description";
+            colonneDescription.FillWeight = 38;
+            colonneDescription.Name = "colonneDescription";
+
+            colonnePrix.DataPropertyName = "Prix";
+            colonnePrix.HeaderText = "Prix";
+            colonnePrix.DefaultCellStyle.Format = "C2";
+            colonnePrix.FillWeight = 14;
+            colonnePrix.Name = "colonnePrix";
+
+            colonneRegion.DataPropertyName = "Region";
+            colonneRegion.HeaderText = "Région";
+            colonneRegion.FillWeight = 18;
+            colonneRegion.Name = "colonneRegion";
+
+            colonneTypes.DataPropertyName = "Types";
+            colonneTypes.HeaderText = "Type(s)";
+            colonneTypes.FillWeight = 20;
+            colonneTypes.Name = "colonneTypes";
+            //
+            // messageStatut
+            //
+            messageStatut.AutoSize = true;
+            messageStatut.ForeColor = Color.Firebrick;
+            messageStatut.Location = new Point(12, 145);
+            messageStatut.Name = "messageStatut";
+            messageStatut.Size = new Size(0, 15);
+            messageStatut.TabIndex = 9;
             // 
             // bouton_recherche
             // 
@@ -135,6 +225,7 @@
             Controls.Add(comboBox_Trie);
             Controls.Add(bouton_recherche);
             Controls.Add(groupBox1);
+            Controls.Add(messageStatut);
             Controls.Add(bouton_effacer);
             Controls.Add(btn_back);
             Controls.Add(btn_close);
@@ -142,6 +233,7 @@
             Name = "StockView";
             Text = "Stock";
             Load += stock_Load;
+            ((System.ComponentModel.ISupportInitialize)tableauBouteilles).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -152,6 +244,16 @@
         private Button btn_close;
         private Button btn_back;
         private GroupBox groupBox1;
+        private DataGridView tableauBouteilles;
+        private DataGridViewTextBoxColumn colonneIdentifiant;
+        private DataGridViewTextBoxColumn colonneCodeBarres;
+        private DataGridViewTextBoxColumn colonneDateEntree;
+        private DataGridViewTextBoxColumn colonneNom;
+        private DataGridViewTextBoxColumn colonneDescription;
+        private DataGridViewTextBoxColumn colonnePrix;
+        private DataGridViewTextBoxColumn colonneRegion;
+        private DataGridViewTextBoxColumn colonneTypes;
+        private Label messageStatut;
         private Button bouton_recherche;
         private Button bouton_effacer;
         private ComboBox comboBox_Trie;

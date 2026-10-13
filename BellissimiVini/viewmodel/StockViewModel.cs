@@ -1,21 +1,27 @@
 using BellissimiVini.Models;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
-using System.Collections.ObjectModel;
+using System.ComponentModel;
 
 namespace BellissimiVini.ViewModels;
 
-public partial class StockViewModel : ObservableObject
+/// <summary>Prépare les données du stock pour la fenêtre.</summary>
+public class StockViewModel : INotifyPropertyChanged
 {
-    private readonly BouteilleModel _bouteilleModel;
+    private readonly BouteilleModel modeleBouteille;
+    private List<Bouteille> bouteilles = new List<Bouteille>();
+    private string messageStatut = "";
+    private bool chargementEnCours;
+    private string motCle = "";
+    private string champRecherche = "Tous les champs";
 
-    public StockViewModel(BouteilleModel bouteilleModel)
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public StockViewModel(BouteilleModel modeleBouteille)
     {
-        _bouteilleModel = bouteilleModel ?? throw new ArgumentNullException(nameof(bouteilleModel));
+        this.modeleBouteille = modeleBouteille;
     }
 
-    public IReadOnlyList<string> SearchFields { get; } =
-    [
+    public List<string> ChampsRecherche { get; } = new List<string>
+    {
         "Tous les champs",
         "Identifiant",
         "Code-barres",
@@ -24,86 +30,102 @@ public partial class StockViewModel : ObservableObject
         "Prix",
         "Région",
         "Types"
-    ];
+    };
 
-    [ObservableProperty]
-    private ObservableCollection<Bouteille> bouteilles = new();
-
-    [ObservableProperty]
-    private string statusMessage = string.Empty;
-
-    [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(LoadBouteillesCommand))]
-    [NotifyCanExecuteChangedFor(nameof(SearchCommand))]
-    [NotifyCanExecuteChangedFor(nameof(ResetSearchCommand))]
-    private bool isLoading;
-
-    [ObservableProperty]
-    private string searchKeyword = string.Empty;
-
-    [ObservableProperty]
-    private string selectedSearchField = "Tous les champs";
-
-    [RelayCommand(CanExecute = nameof(CanLoad))]
-    private async Task LoadBouteillesAsync()
+    public List<Bouteille> Bouteilles
     {
-        await LoadAsync(
-            () => _bouteilleModel.GetAllAsync(),
-            "Chargement des bouteilles…",
-            count => $"{count} bouteille(s) dans le stock.");
+        get { return bouteilles; }
+        private set
+        {
+            bouteilles = value;
+            SignalerChangement("Bouteilles");
+        }
     }
 
-    [RelayCommand(CanExecute = nameof(CanSearch))]
-    private async Task SearchAsync()
+    public string MessageStatut
     {
-        if (string.IsNullOrWhiteSpace(SearchKeyword))
+        get { return messageStatut; }
+        private set
         {
-            await LoadBouteillesAsync();
+            messageStatut = value;
+            SignalerChangement("MessageStatut");
+        }
+    }
+
+    public bool ChargementEnCours
+    {
+        get { return chargementEnCours; }
+        private set
+        {
+            chargementEnCours = value;
+            SignalerChangement("ChargementEnCours");
+        }
+    }
+
+    public string MotCle
+    {
+        get { return motCle; }
+        set { motCle = value; }
+    }
+
+    public string ChampRecherche
+    {
+        get { return champRecherche; }
+        set { champRecherche = value; }
+    }
+
+    public async Task ChargerBouteillesAsync()
+    {
+        await ChargerResultatsAsync(false);
+    }
+
+    public async Task RechercherBouteillesAsync()
+    {
+        await ChargerResultatsAsync(true);
+    }
+
+    public async Task EffacerRechercheAsync()
+    {
+        MotCle = "";
+        ChampRecherche = ChampsRecherche[0];
+        await ChargerBouteillesAsync();
+    }
+
+    private async Task ChargerResultatsAsync(bool lancerRecherche)
+    {
+        if (ChargementEnCours)
+        {
             return;
         }
 
-        await LoadAsync(
-            () => _bouteilleModel.SearchAsync(SearchKeyword.Trim(), SelectedSearchField),
-            "Recherche en cours…",
-            count => $"{count} résultat(s)."
-        );
-    }
-
-    [RelayCommand(CanExecute = nameof(CanLoad))]
-    private async Task ResetSearchAsync()
-    {
-        SearchKeyword = string.Empty;
-        SelectedSearchField = SearchFields[0];
-        await LoadBouteillesAsync();
-    }
-
-    private bool CanLoad() => !IsLoading;
-
-    private bool CanSearch() => !IsLoading
-        && SearchFields.Contains(SelectedSearchField, StringComparer.Ordinal);
-
-    private async Task LoadAsync(
-        Func<Task<IReadOnlyList<Bouteille>>> load,
-        string loadingMessage,
-        Func<int, string> successMessage)
-    {
-        IsLoading = true;
-        StatusMessage = loadingMessage;
+        ChargementEnCours = true;
 
         try
         {
-            var result = await load();
-            Bouteilles = new ObservableCollection<Bouteille>(result);
-            StatusMessage = successMessage(Bouteilles.Count);
+            if (lancerRecherche && !string.IsNullOrWhiteSpace(MotCle))
+            {
+                Bouteilles = await modeleBouteille.RechercherAsync(MotCle, ChampRecherche);
+                MessageStatut = Bouteilles.Count + " résultat(s).";
+            }
+            else
+            {
+                Bouteilles = await modeleBouteille.ChargerToutesAsync();
+                MessageStatut = Bouteilles.Count + " bouteille(s) dans le stock.";
+            }
         }
-        catch (Exception exception)
+        catch (Exception erreur)
         {
-            Bouteilles = new ObservableCollection<Bouteille>();
-            StatusMessage = $"Impossible de charger le stock : {exception.Message}";
+            Bouteilles = new List<Bouteille>();
+            MessageStatut = "Impossible de charger le stock : " + erreur.Message;
         }
         finally
         {
-            IsLoading = false;
+            ChargementEnCours = false;
         }
+    }
+
+    private void SignalerChangement(string nomPropriete)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nomPropriete));
     }
 }
