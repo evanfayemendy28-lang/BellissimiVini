@@ -1,70 +1,69 @@
 using BellissimiVini.ViewModels;
 
-
 namespace BellissimiVini;
 
 public partial class View : Form
 {
-    private readonly LoginViewModel _viewModel;
-    private readonly Func<MainMenuView> _mainMenuViewFactory;
-    private MainMenuView? _mainMenuView;
+    private readonly LoginViewModel modeleConnexion;
+    private readonly StockViewModel modeleStock;
 
-    public View(LoginViewModel viewModel, Func<MainMenuView> mainMenuViewFactory)
+    public View(LoginViewModel modeleConnexion, StockViewModel modeleStock)
     {
         InitializeComponent();
 
-        _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
-        _mainMenuViewFactory = mainMenuViewFactory
-            ?? throw new ArgumentNullException(nameof(mainMenuViewFactory));
+        this.modeleConnexion = modeleConnexion;
+        this.modeleStock = modeleStock;
+
         tbx_password.UseSystemPasswordChar = true;
+        BackgroundImageLayout = ImageLayout.Zoom;
 
-        var statusLabel = new Label
-        {
-            AutoSize = true,
-            Font = new Font("Segoe UI", 11F),
-            Location = new Point(btn_login.Left, btn_login.Bottom + 8),
-            MaximumSize = new Size(btn_login.Width, 0),
-            ForeColor = Color.Firebrick
-        };
-        Controls.Add(statusLabel);
+        string cheminImage = Path.Combine(
+            Application.StartupPath,
+            "Images",
+            "fond-bordeaux.png");
 
-        tbx_username.DataBindings.Add(nameof(TextBox.Text), _viewModel,
-            nameof(LoginViewModel.Username), false, DataSourceUpdateMode.OnPropertyChanged);
-        tbx_password.DataBindings.Add(nameof(TextBox.Text), _viewModel,
-            nameof(LoginViewModel.Password), false, DataSourceUpdateMode.OnPropertyChanged);
-        statusLabel.DataBindings.Add(nameof(Label.Text), _viewModel,
-            nameof(LoginViewModel.StatusMessage));
-
-        btn_login.Enabled = _viewModel.LoginCommand.CanExecute(null);
-        _viewModel.LoginCommand.CanExecuteChanged += (_, _) =>
-            btn_login.Enabled = _viewModel.LoginCommand.CanExecute(null);
-        btn_login.Click += (_, _) => _viewModel.LoginCommand.Execute(null);
-        _viewModel.PropertyChanged += ViewModel_PropertyChanged;
+        pictureBox1.Image = Image.FromFile(cheminImage);
+        pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+        pictureBox1.BackColor = Color.Transparent;
     }
 
-    private void ViewModel_PropertyChanged(object? sender,
-        System.ComponentModel.PropertyChangedEventArgs e)
+    private void btn_login_Click(object? sender, EventArgs e)
     {
-        if (e.PropertyName != nameof(LoginViewModel.AuthenticatedUser)
-            || _viewModel.AuthenticatedUser is null
-            || _mainMenuView is not null)
+        modeleConnexion.NomUtilisateur = tbx_username.Text;
+        modeleConnexion.MotDePasse = tbx_password.Text;
+
+        modeleConnexion.SeConnecter();
+
+        if (modeleConnexion.UtilisateurConnecte == null)
         {
+            MessageBox.Show(
+                modeleConnexion.Message,
+                "Connexion",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+
             return;
         }
 
-        _mainMenuView = _mainMenuViewFactory();
-        _mainMenuView.FormClosed += (_, _) => Close();
+        MainMenuView menuPrincipal = new MainMenuView(modeleStock);
+        menuPrincipal.FormClosed += MenuPrincipal_FormClosed;
+
         Hide();
-        _mainMenuView.Show();
+        menuPrincipal.Show();
     }
 
-    private void View_Load(object? sender, EventArgs e)
+    private void MenuPrincipal_FormClosed(object? sender, FormClosedEventArgs e)
     {
+        Close();
     }
 
-    private void btn_close_Click(object sender, EventArgs e)
+    private void btn_close_Click(object? sender, EventArgs e)
     {
         Application.Exit();
     }
 
+    private void View_Load(object sender, EventArgs e)
+    {
+
+    }
 }

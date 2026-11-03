@@ -1,63 +1,57 @@
 using BellissimiVini.Models;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 
 namespace BellissimiVini.ViewModels;
 
-public partial class LoginViewModel : ObservableObject
+public class LoginViewModel
 {
-    private readonly UserModel _userModel;
+    private readonly UserModel modeleUtilisateur;
 
-    public LoginViewModel(UserModel userModel)
+    public string NomUtilisateur { get; set; } = "";
+    public string MotDePasse { get; set; } = "";
+    public string Message { get; private set; } = "";
+    public User? UtilisateurConnecte { get; private set; }
+
+    public LoginViewModel(UserModel modeleUtilisateur)
     {
-        _userModel = userModel;
+        this.modeleUtilisateur = modeleUtilisateur;
     }
 
-    [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
-    private string username = string.Empty;
-
-    [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
-    private string password = string.Empty;
-
-    [ObservableProperty]
-    private string statusMessage = string.Empty;
-
-    [ObservableProperty]
-    private bool isBusy;
-
-    [ObservableProperty]
-    private User? authenticatedUser;
-
-    private bool CanLogin() => !IsBusy
-        && !string.IsNullOrWhiteSpace(Username)
-        && !string.IsNullOrWhiteSpace(Password);
-
-    [RelayCommand(CanExecute = nameof(CanLogin))]
-    private async Task LoginAsync()
+    public void SeConnecter()
     {
-        IsBusy = true;
-        StatusMessage = string.Empty;
-        LoginCommand.NotifyCanExecuteChanged();
+        if (string.IsNullOrWhiteSpace(NomUtilisateur))
+        {
+            Message = "Saisis ton nom d’utilisateur.";
+            UtilisateurConnecte = null;
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(MotDePasse))
+        {
+            Message = "Saisis ton mot de passe.";
+            UtilisateurConnecte = null;
+            return;
+        }
 
         try
         {
-            AuthenticatedUser = await _userModel.AuthenticateAsync(Username.Trim(), Password);
-            StatusMessage = AuthenticatedUser is null
-                ? "Nom d’utilisateur ou mot de passe incorrect."
-                : $"Connexion réussie. Bonjour {AuthenticatedUser.email}.";
-            
+            UtilisateurConnecte = modeleUtilisateur.Authenticate(
+                NomUtilisateur.Trim(),
+                MotDePasse);
+
+            if (UtilisateurConnecte == null)
+            {
+                Message = "Nom d’utilisateur ou mot de passe incorrect.";
+            }
+            else
+            {
+                Message = "Connexion réussie. Bonjour " +
+                    UtilisateurConnecte.email + ".";
+            }
         }
-        catch (Exception exception)
+        catch (Exception erreur)
         {
-            AuthenticatedUser = null;
-            StatusMessage = $"Échec de connexion à la base de données : {exception.Message}";
-        }
-        finally
-        {
-            IsBusy = false;
-            LoginCommand.NotifyCanExecuteChanged();
+            UtilisateurConnecte = null;
+            Message = "Erreur pendant la connexion : " + erreur.Message;
         }
     }
 }

@@ -5,10 +5,12 @@ namespace BellissimiVini;
 
 public partial class StockView : Form
 {
+
     private readonly StockViewModel modeleVue;
 
     public StockView(StockViewModel viewModel)
     {
+        BackgroundImageLayout = ImageLayout.Zoom;
         InitializeComponent();
 
         modeleVue = viewModel;
@@ -32,11 +34,11 @@ public partial class StockView : Form
         }
     }
 
-    private async void stock_Load(object sender, EventArgs e)
+    private void stock_Load(object sender, EventArgs e)
     {
         comboBox_Type.DataSource = modeleVue.ChampsRecherche;
         comboBox_Type.SelectedIndex = 0;
-        await modeleVue.ChargerBouteillesAsync();
+        modeleVue.ChargerBouteilles();
     }
 
     private void comboBox_Type_SelectedIndexChanged(object sender, EventArgs e)
@@ -52,17 +54,17 @@ public partial class StockView : Form
         modeleVue.MotCle = textBox_recherche.Text;
     }
 
-    private async void bouton_recherche_Click(object sender, EventArgs e)
+    private void bouton_recherche_Click(object sender, EventArgs e)
     {
-        await modeleVue.RechercherBouteillesAsync();
+        modeleVue.RechercherBouteilles();
     }
 
-    private async void bouton_effacer_Click(object sender, EventArgs e)
+    private void bouton_effacer_Click(object sender, EventArgs e)
     {
         textBox_recherche.Clear();
         comboBox_Type.SelectedIndex = 0;
         comboBox_Trie.SelectedIndex = -1;
-        await modeleVue.EffacerRechercheAsync();
+        modeleVue.EffacerRecherche();
     }
 
     private void BoutonQuitter_Click(object? sender, EventArgs e)
@@ -73,5 +75,15 @@ public partial class StockView : Form
     private void BoutonRetour_Click(object? sender, EventArgs e)
     {
         Close();
+    }
+
+    private void comboBox_Trie_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        
+    }
+
+    private void comboBox_ordre_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        
     }
 }

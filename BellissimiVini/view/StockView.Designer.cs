@@ -34,20 +34,14 @@
             btn_back = new Button();
             groupBox1 = new GroupBox();
             tableauBouteilles = new DataGridView();
-            colonneIdentifiant = new DataGridViewTextBoxColumn();
-            colonneCodeBarres = new DataGridViewTextBoxColumn();
-            colonneDateEntree = new DataGridViewTextBoxColumn();
-            colonneNom = new DataGridViewTextBoxColumn();
-            colonneDescription = new DataGridViewTextBoxColumn();
-            colonnePrix = new DataGridViewTextBoxColumn();
-            colonneRegion = new DataGridViewTextBoxColumn();
-            colonneTypes = new DataGridViewTextBoxColumn();
             messageStatut = new Label();
             bouton_recherche = new Button();
             bouton_effacer = new Button();
             comboBox_Trie = new ComboBox();
             textBox_recherche = new TextBox();
             comboBox_Type = new ComboBox();
+            comboBox_ordre = new ComboBox();
+            groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)tableauBouteilles).BeginInit();
             SuspendLayout();
             // 
@@ -83,85 +77,31 @@
             // 
             // groupBox1
             // 
-            groupBox1.Location = new Point(12, 201);
+            groupBox1.Controls.Add(tableauBouteilles);
+            groupBox1.Location = new Point(106, 201);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1656, 719);
+            groupBox1.Size = new Size(2354, 719);
             groupBox1.TabIndex = 3;
             groupBox1.TabStop = false;
             groupBox1.Text = "Bouteilles";
-            groupBox1.Controls.Add(tableauBouteilles);
-            //
+            // 
             // tableauBouteilles
-            //
+            // 
             tableauBouteilles.AllowUserToAddRows = false;
             tableauBouteilles.AllowUserToDeleteRows = false;
-            tableauBouteilles.AutoGenerateColumns = false;
             tableauBouteilles.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            tableauBouteilles.Columns.AddRange(new DataGridViewColumn[]
-            {
-                colonneIdentifiant,
-                colonneCodeBarres,
-                colonneDateEntree,
-                colonneNom,
-                colonneDescription,
-                colonnePrix,
-                colonneRegion,
-                colonneTypes
-            });
             tableauBouteilles.Dock = DockStyle.Fill;
+            tableauBouteilles.Location = new Point(3, 19);
+            tableauBouteilles.MultiSelect = false;
+            tableauBouteilles.Name = "tableauBouteilles";
             tableauBouteilles.ReadOnly = true;
             tableauBouteilles.RowHeadersVisible = false;
             tableauBouteilles.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            tableauBouteilles.MultiSelect = false;
-            tableauBouteilles.Name = "tableauBouteilles";
+            tableauBouteilles.Size = new Size(2348, 697);
             tableauBouteilles.TabIndex = 0;
-            //
-            // colonnes du tableau
-            //
-            colonneIdentifiant.DataPropertyName = "Id_Bouteille";
-            colonneIdentifiant.HeaderText = "Identifiant";
-            colonneIdentifiant.FillWeight = 12;
-            colonneIdentifiant.Name = "colonneIdentifiant";
-
-            colonneCodeBarres.DataPropertyName = "CodeBarre";
-            colonneCodeBarres.HeaderText = "Code-barres";
-            colonneCodeBarres.FillWeight = 20;
-            colonneCodeBarres.Name = "colonneCodeBarres";
-
-            colonneDateEntree.DataPropertyName = "DateEntree";
-            colonneDateEntree.HeaderText = "Date d’entrée";
-            colonneDateEntree.DefaultCellStyle.Format = "dd/MM/yyyy";
-            colonneDateEntree.FillWeight = 18;
-            colonneDateEntree.Name = "colonneDateEntree";
-
-            colonneNom.DataPropertyName = "Nom";
-            colonneNom.HeaderText = "Nom";
-            colonneNom.FillWeight = 22;
-            colonneNom.Name = "colonneNom";
-
-            colonneDescription.DataPropertyName = "Description";
-            colonneDescription.HeaderText = "Description";
-            colonneDescription.FillWeight = 38;
-            colonneDescription.Name = "colonneDescription";
-
-            colonnePrix.DataPropertyName = "Prix";
-            colonnePrix.HeaderText = "Prix";
-            colonnePrix.DefaultCellStyle.Format = "C2";
-            colonnePrix.FillWeight = 14;
-            colonnePrix.Name = "colonnePrix";
-
-            colonneRegion.DataPropertyName = "Region";
-            colonneRegion.HeaderText = "Région";
-            colonneRegion.FillWeight = 18;
-            colonneRegion.Name = "colonneRegion";
-
-            colonneTypes.DataPropertyName = "Types";
-            colonneTypes.HeaderText = "Type(s)";
-            colonneTypes.FillWeight = 20;
-            colonneTypes.Name = "colonneTypes";
-            //
+            // 
             // messageStatut
-            //
+            // 
             messageStatut.AutoSize = true;
             messageStatut.ForeColor = Color.Firebrick;
             messageStatut.Location = new Point(12, 145);
@@ -171,7 +111,7 @@
             // 
             // bouton_recherche
             // 
-            bouton_recherche.Location = new Point(661, 172);
+            bouton_recherche.Location = new Point(897, 163);
             bouton_recherche.Name = "bouton_recherche";
             bouton_recherche.Size = new Size(75, 23);
             bouton_recherche.TabIndex = 4;
@@ -181,7 +121,7 @@
             // 
             // bouton_effacer
             // 
-            bouton_effacer.Location = new Point(747, 172);
+            bouton_effacer.Location = new Point(983, 163);
             bouton_effacer.Name = "bouton_effacer";
             bouton_effacer.Size = new Size(75, 23);
             bouton_effacer.TabIndex = 8;
@@ -192,14 +132,15 @@
             // comboBox_Trie
             // 
             comboBox_Trie.FormattingEnabled = true;
-            comboBox_Trie.Location = new Point(448, 173);
+            comboBox_Trie.Location = new Point(545, 164);
             comboBox_Trie.Name = "comboBox_Trie";
             comboBox_Trie.Size = new Size(193, 23);
             comboBox_Trie.TabIndex = 5;
+            comboBox_Trie.SelectedIndexChanged += comboBox_Trie_SelectedIndexChanged;
             // 
             // textBox_recherche
             // 
-            textBox_recherche.Location = new Point(12, 173);
+            textBox_recherche.Location = new Point(109, 164);
             textBox_recherche.Name = "textBox_recherche";
             textBox_recherche.Size = new Size(201, 23);
             textBox_recherche.TabIndex = 6;
@@ -208,18 +149,29 @@
             // comboBox_Type
             // 
             comboBox_Type.FormattingEnabled = true;
-            comboBox_Type.Location = new Point(234, 173);
+            comboBox_Type.Location = new Point(331, 164);
             comboBox_Type.Name = "comboBox_Type";
             comboBox_Type.Size = new Size(193, 23);
             comboBox_Type.TabIndex = 7;
             comboBox_Type.SelectedIndexChanged += comboBox_Type_SelectedIndexChanged;
+            // 
+            // comboBox_ordre
+            // 
+            comboBox_ordre.FormattingEnabled = true;
+            comboBox_ordre.Items.AddRange(new object[] { "Croissant", "Décroissant" });
+            comboBox_ordre.Location = new Point(753, 163);
+            comboBox_ordre.Name = "comboBox_ordre";
+            comboBox_ordre.Size = new Size(123, 23);
+            comboBox_ordre.TabIndex = 10;
+            comboBox_ordre.SelectedIndexChanged += comboBox_ordre_SelectedIndexChanged;
             // 
             // StockView
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
-            ClientSize = new Size(1680, 932);
+            ClientSize = new Size(2564, 1421);
+            Controls.Add(comboBox_ordre);
             Controls.Add(comboBox_Type);
             Controls.Add(textBox_recherche);
             Controls.Add(comboBox_Trie);
@@ -233,6 +185,7 @@
             Name = "StockView";
             Text = "Stock";
             Load += stock_Load;
+            groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)tableauBouteilles).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -259,5 +212,6 @@
         private ComboBox comboBox_Trie;
         private TextBox textBox_recherche;
         private ComboBox comboBox_Type;
+        private ComboBox comboBox_ordre;
     }
 }

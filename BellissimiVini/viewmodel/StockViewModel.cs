@@ -3,13 +3,11 @@ using System.ComponentModel;
 
 namespace BellissimiVini.ViewModels;
 
-/// <summary>Prépare les données du stock pour la fenêtre.</summary>
 public class StockViewModel : INotifyPropertyChanged
 {
     private readonly BouteilleModel modeleBouteille;
     private List<Bouteille> bouteilles = new List<Bouteille>();
     private string messageStatut = "";
-    private bool chargementEnCours;
     private string motCle = "";
     private string champRecherche = "Tous les champs";
 
@@ -52,16 +50,6 @@ public class StockViewModel : INotifyPropertyChanged
         }
     }
 
-    public bool ChargementEnCours
-    {
-        get { return chargementEnCours; }
-        private set
-        {
-            chargementEnCours = value;
-            SignalerChangement("ChargementEnCours");
-        }
-    }
-
     public string MotCle
     {
         get { return motCle; }
@@ -74,42 +62,35 @@ public class StockViewModel : INotifyPropertyChanged
         set { champRecherche = value; }
     }
 
-    public async Task ChargerBouteillesAsync()
+    public void ChargerBouteilles()
     {
-        await ChargerResultatsAsync(false);
+        ChargerResultats(false);
     }
 
-    public async Task RechercherBouteillesAsync()
+    public void RechercherBouteilles()
     {
-        await ChargerResultatsAsync(true);
+        ChargerResultats(true);
     }
 
-    public async Task EffacerRechercheAsync()
+    public void EffacerRecherche()
     {
         MotCle = "";
         ChampRecherche = ChampsRecherche[0];
-        await ChargerBouteillesAsync();
+        ChargerBouteilles();
     }
 
-    private async Task ChargerResultatsAsync(bool lancerRecherche)
+    private void ChargerResultats(bool lancerRecherche)
     {
-        if (ChargementEnCours)
-        {
-            return;
-        }
-
-        ChargementEnCours = true;
-
         try
         {
             if (lancerRecherche && !string.IsNullOrWhiteSpace(MotCle))
             {
-                Bouteilles = await modeleBouteille.RechercherAsync(MotCle, ChampRecherche);
+                Bouteilles = modeleBouteille.Rechercher(MotCle, ChampRecherche);
                 MessageStatut = Bouteilles.Count + " résultat(s).";
             }
             else
             {
-                Bouteilles = await modeleBouteille.ChargerToutesAsync();
+                Bouteilles = modeleBouteille.ChargerToutes();
                 MessageStatut = Bouteilles.Count + " bouteille(s) dans le stock.";
             }
         }
@@ -117,10 +98,6 @@ public class StockViewModel : INotifyPropertyChanged
         {
             Bouteilles = new List<Bouteille>();
             MessageStatut = "Impossible de charger le stock : " + erreur.Message;
-        }
-        finally
-        {
-            ChargementEnCours = false;
         }
     }
 

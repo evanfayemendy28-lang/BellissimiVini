@@ -9,6 +9,16 @@ public partial class MainMenuView : Form
     {
         InitializeComponent();
         _stockViewModel = stockViewModel;
+
+        string cheminImage = Path.Combine(
+            Application.StartupPath,
+            "Images",
+            "fond-bordeaux.png");
+
+        pictureBox1.Image = Image.FromFile(cheminImage);
+        pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+        pictureBox1.SendToBack();
+        BackgroundImageLayout = ImageLayout.Zoom;
     }
     private void btn_stock_Click(object sender, EventArgs e)
     {
@@ -24,10 +34,14 @@ public partial class MainMenuView : Form
         stockView.Show(this);
     }
 
-    private void btn_close_Click(object sender, EventArgs e)
+    private void btn_close_Click_1(object sender, EventArgs e)
     {
         Application.Exit();
     }
+
+    private void MainMenuView_Load(object sender, EventArgs e)
+    {
+
+    }
 }
 
-    
