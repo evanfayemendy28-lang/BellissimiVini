@@ -21,7 +21,6 @@ public class BouteilleModel
 
         if (!string.IsNullOrWhiteSpace(motCle))
         {
-            // Cette liste définit les seuls champs utilisables dans la requête.
             switch (champRecherche)
             {
                 case "Tous les champs":

@@ -5,7 +5,6 @@ namespace BellissimiVini;
 
 public partial class StockView : Form
 {
-
     private readonly StockViewModel modeleVue;
 
     public StockView(StockViewModel viewModel)
@@ -15,23 +14,14 @@ public partial class StockView : Form
 
         modeleVue = viewModel;
 
-        modeleVue.PropertyChanged += ModeleVue_PropertyChanged;
         btn_close.Click += BoutonQuitter_Click;
         btn_back.Click += BoutonRetour_Click;
-    }
-
-    private void ModeleVue_PropertyChanged(object? sender,
-        System.ComponentModel.PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(StockViewModel.Bouteilles))
+        comboBox_Trie.Items.AddRange(new object[]
         {
-            tableauBouteilles.DataSource = modeleVue.Bouteilles;
-        }
-
-        if (e.PropertyName == nameof(StockViewModel.MessageStatut))
-        {
-            messageStatut.Text = modeleVue.MessageStatut;
-        }
+            "Identifiant", "Code-barres", "Date d'entrée", "Nom",
+            "Description", "Prix", "Région", "Types"
+        });
+        comboBox_Trie.SelectedIndex = -1;
     }
 
     private void stock_Load(object sender, EventArgs e)
@@ -39,24 +29,24 @@ public partial class StockView : Form
         comboBox_Type.DataSource = modeleVue.ChampsRecherche;
         comboBox_Type.SelectedIndex = 0;
         modeleVue.ChargerBouteilles();
-    }
-
-    private void comboBox_Type_SelectedIndexChanged(object sender, EventArgs e)
-    {
-        if (comboBox_Type.SelectedItem is string champChoisi)
-        {
-            modeleVue.ChampRecherche = champChoisi;
-        }
-    }
-
-    private void textBox_recherche_TextChanged(object sender, EventArgs e)
-    {
-        modeleVue.MotCle = textBox_recherche.Text;
+        AfficherBouteilles();
     }
 
     private void bouton_recherche_Click(object sender, EventArgs e)
     {
+        modeleVue.MotCle = textBox_recherche.Text;
+
+        if (comboBox_Type.SelectedItem is string champRecherche)
+        {
+            modeleVue.ChampRecherche = champRecherche;
+        }
+        else
+        {
+            modeleVue.ChampRecherche = "Tous les champs";
+        }
+
         modeleVue.RechercherBouteilles();
+        AfficherBouteilles();
     }
 
     private void bouton_effacer_Click(object sender, EventArgs e)
@@ -65,6 +55,7 @@ public partial class StockView : Form
         comboBox_Type.SelectedIndex = 0;
         comboBox_Trie.SelectedIndex = -1;
         modeleVue.EffacerRecherche();
+        AfficherBouteilles();
     }
 
     private void BoutonQuitter_Click(object? sender, EventArgs e)
@@ -79,11 +70,110 @@ public partial class StockView : Form
 
     private void comboBox_Trie_SelectedIndexChanged(object sender, EventArgs e)
     {
-        
+        AfficherBouteilles();
     }
 
     private void comboBox_ordre_SelectedIndexChanged(object sender, EventArgs e)
     {
-        
+        AfficherBouteilles();
+    }
+
+    private void AfficherBouteilles()
+    {
+        List<Bouteille> bouteillesAffichees = new List<Bouteille>(modeleVue.Bouteilles);
+
+        if (comboBox_Trie.SelectedItem != null)
+        {
+            bouteillesAffichees.Sort(ComparerBouteilles);
+        }
+
+        tableauBouteilles.DataSource = null;
+        tableauBouteilles.DataSource = bouteillesAffichees;
+        messageStatut.Text = modeleVue.MessageStatut;
+    }
+
+    private int ComparerBouteilles(Bouteille premiereBouteille, Bouteille deuxiemeBouteille)
+    {
+        int resultat = 0;
+        string champTrie = "";
+
+        if (comboBox_Trie.SelectedItem is string champSelectionne)
+        {
+            champTrie = champSelectionne;
+        }
+
+        switch (champTrie)
+        {
+            case "Identifiant":
+                resultat = premiereBouteille.Id_Bouteille.CompareTo(deuxiemeBouteille.Id_Bouteille);
+                break;
+            case "Code-barres":
+                resultat = string.Compare(premiereBouteille.CodeBarre, deuxiemeBouteille.CodeBarre,true);
+                break;
+            case "Date d'entrée":
+                DateTime premiereDate = DateTime.MinValue;
+                DateTime deuxiemeDate = DateTime.MinValue;
+
+                if (premiereBouteille.DateEntree != null)
+                {
+                    premiereDate = premiereBouteille.DateEntree.Value;
+                }
+
+                if (deuxiemeBouteille.DateEntree != null)
+                {
+                    deuxiemeDate = deuxiemeBouteille.DateEntree.Value;
+                }
+
+                resultat = premiereDate.CompareTo(deuxiemeDate);
+                break;
+            case "Nom":
+                resultat = string.Compare(
+                    premiereBouteille.Nom,
+                    deuxiemeBouteille.Nom,
+                    true);
+                break;
+            case "Description":
+                resultat = string.Compare(
+                    premiereBouteille.Description,
+                    deuxiemeBouteille.Description,
+                    true);
+                break;
+            case "Prix":
+                decimal premierPrix = 0;
+                decimal deuxiemePrix = 0;
+
+                if (premiereBouteille.Prix != null)
+                {
+                    premierPrix = premiereBouteille.Prix.Value;
+                }
+
+                if (deuxiemeBouteille.Prix != null)
+                {
+                    deuxiemePrix = deuxiemeBouteille.Prix.Value;
+                }
+
+                resultat = premierPrix.CompareTo(deuxiemePrix);
+                break;
+            case "Région":
+                resultat = string.Compare(
+                    premiereBouteille.Region,
+                    deuxiemeBouteille.Region,
+                    true);
+                break;
+            case "Types":
+                resultat = string.Compare(
+                    premiereBouteille.Types,
+                    deuxiemeBouteille.Types,
+                    true);
+                break;
+        }
+
+        if (comboBox_ordre.SelectedItem != null
+            && comboBox_ordre.SelectedItem.ToString() == "Décroissant")
+        {
+            resultat = resultat * -1;
+        }
+
+        return resultat;
     }
 }

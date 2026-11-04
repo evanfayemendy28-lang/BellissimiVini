@@ -89,6 +89,7 @@
             // 
             tableauBouteilles.AllowUserToAddRows = false;
             tableauBouteilles.AllowUserToDeleteRows = false;
+            tableauBouteilles.AutoGenerateColumns = true;
             tableauBouteilles.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             tableauBouteilles.Dock = DockStyle.Fill;
             tableauBouteilles.Location = new Point(3, 19);
@@ -144,7 +145,6 @@
             textBox_recherche.Name = "textBox_recherche";
             textBox_recherche.Size = new Size(201, 23);
             textBox_recherche.TabIndex = 6;
-            textBox_recherche.TextChanged += textBox_recherche_TextChanged;
             // 
             // comboBox_Type
             // 
@@ -153,7 +153,6 @@
             comboBox_Type.Name = "comboBox_Type";
             comboBox_Type.Size = new Size(193, 23);
             comboBox_Type.TabIndex = 7;
-            comboBox_Type.SelectedIndexChanged += comboBox_Type_SelectedIndexChanged;
             // 
             // comboBox_ordre
             // 
@@ -198,14 +197,6 @@
         private Button btn_back;
         private GroupBox groupBox1;
         private DataGridView tableauBouteilles;
-        private DataGridViewTextBoxColumn colonneIdentifiant;
-        private DataGridViewTextBoxColumn colonneCodeBarres;
-        private DataGridViewTextBoxColumn colonneDateEntree;
-        private DataGridViewTextBoxColumn colonneNom;
-        private DataGridViewTextBoxColumn colonneDescription;
-        private DataGridViewTextBoxColumn colonnePrix;
-        private DataGridViewTextBoxColumn colonneRegion;
-        private DataGridViewTextBoxColumn colonneTypes;
         private Label messageStatut;
         private Button bouton_recherche;
         private Button bouton_effacer;
