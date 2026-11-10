@@ -5,118 +5,175 @@ namespace BellissimiVini;
 
 public partial class StockView : Form
 {
-    private readonly StockViewModel _viewModel;
-    private readonly DataGridView _bouteillesGrid;
-    private readonly Label _statusLabel;
+    private readonly StockViewModel modeleVue;
 
     public StockView(StockViewModel viewModel)
     {
+        BackgroundImageLayout = ImageLayout.Zoom;
         InitializeComponent();
-        _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
 
-        groupBox1.Controls.Clear();
-        groupBox1.Text = "Bouteilles";
-        _bouteillesGrid = CreateBouteillesGrid();
-        groupBox1.Controls.Add(_bouteillesGrid);
+        modeleVue = viewModel;
 
-        _statusLabel = new Label
+        btn_close.Click += BoutonQuitter_Click;
+        btn_back.Click += BoutonRetour_Click;
+        comboBox_Trie.Items.AddRange(new object[]
         {
-            AutoSize = true,
-            Location = new Point(groupBox1.Left + 4, groupBox1.Top - 26),
-            ForeColor = Color.Firebrick
-        };
-        Controls.Add(_statusLabel);
-
-        _viewModel.PropertyChanged += ViewModel_PropertyChanged;
-        btn_close.Click += (_, _) => Application.Exit();
-        btn_back.Click += (_, _) => Close();
+            "Identifiant", "Code-barres", "Date d'entrée", "Nom",
+            "Description", "Prix", "Région", "Types"
+        });
+        comboBox_Trie.SelectedIndex = -1;
     }
 
-    private static DataGridView CreateBouteillesGrid()
+    private void stock_Load(object sender, EventArgs e)
     {
-        var grid = new DataGridView
-        {
-            Dock = DockStyle.Fill,
-            ReadOnly = true,
-            AllowUserToAddRows = false,
-            AllowUserToDeleteRows = false,
-            AutoGenerateColumns = false,
-            AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
-            SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-            MultiSelect = false,
-            RowHeadersVisible = false
-        };
-
-        grid.Columns.Add(new DataGridViewTextBoxColumn
-        {
-            DataPropertyName = nameof(Bouteille.Id_Bouteille),
-            HeaderText = "Identifiant",
-            FillWeight = 12
-        });
-        grid.Columns.Add(new DataGridViewTextBoxColumn
-        {
-            DataPropertyName = nameof(Bouteille.CodeBarre),
-            HeaderText = "Code-barres",
-            FillWeight = 20
-        });
-        grid.Columns.Add(new DataGridViewTextBoxColumn
-        {
-            DataPropertyName = nameof(Bouteille.DateEntree),
-            HeaderText = "Date d’entrée",
-            DefaultCellStyle = { Format = "dd/MM/yyyy" },
-            FillWeight = 18
-        });
-        grid.Columns.Add(new DataGridViewTextBoxColumn
-        {
-            DataPropertyName = nameof(Bouteille.Nom),
-            HeaderText = "Nom",
-            FillWeight = 22
-        });
-        grid.Columns.Add(new DataGridViewTextBoxColumn
-        {
-            DataPropertyName = nameof(Bouteille.Description),
-            HeaderText = "Description",
-            FillWeight = 38
-        });
-        grid.Columns.Add(new DataGridViewTextBoxColumn
-        {
-            DataPropertyName = nameof(Bouteille.Prix),
-            HeaderText = "Prix",
-            DefaultCellStyle = { Format = "C2" },
-            FillWeight = 14
-        });
-        grid.Columns.Add(new DataGridViewTextBoxColumn
-        {
-            DataPropertyName = nameof(Bouteille.Region),
-            HeaderText = "Région",
-            FillWeight = 18
-        });
-        grid.Columns.Add(new DataGridViewTextBoxColumn
-        {
-            DataPropertyName = nameof(Bouteille.Types),
-            HeaderText = "Type(s)",
-            FillWeight = 20
-        });
-
-        return grid;
+        comboBox_Type.DataSource = modeleVue.ChampsRecherche;
+        comboBox_Type.SelectedIndex = 0;
+        modeleVue.ChargerBouteilles();
+        AfficherBouteilles();
     }
 
-    private void ViewModel_PropertyChanged(object? sender,
-        System.ComponentModel.PropertyChangedEventArgs e)
+    private void bouton_recherche_Click(object sender, EventArgs e)
     {
-        if (e.PropertyName == nameof(StockViewModel.Bouteilles))
+        modeleVue.MotCle = textBox_recherche.Text;
+
+        if (comboBox_Type.SelectedItem is string champRecherche)
         {
-            _bouteillesGrid.DataSource = _viewModel.Bouteilles;
+            modeleVue.ChampRecherche = champRecherche;
+        }
+        else
+        {
+            modeleVue.ChampRecherche = "Tous les champs";
         }
 
-        if (e.PropertyName == nameof(StockViewModel.StatusMessage))
-        {
-            _statusLabel.Text = _viewModel.StatusMessage;
-        }
+        modeleVue.RechercherBouteilles();
+        AfficherBouteilles();
     }
 
-    private async void stock_Load(object sender, EventArgs e)
+    private void bouton_effacer_Click(object sender, EventArgs e)
     {
-        await _viewModel.LoadBouteillesCommand.ExecuteAsync(null);
+        textBox_recherche.Clear();
+        comboBox_Type.SelectedIndex = 0;
+        comboBox_Trie.SelectedIndex = -1;
+        modeleVue.EffacerRecherche();
+        AfficherBouteilles();
+    }
+
+    private void BoutonQuitter_Click(object? sender, EventArgs e)
+    {
+        Application.Exit();
+    }
+
+    private void BoutonRetour_Click(object? sender, EventArgs e)
+    {
+        Close();
+    }
+
+    private void comboBox_Trie_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        AfficherBouteilles();
+    }
+
+    private void comboBox_ordre_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        AfficherBouteilles();
+    }
+
+    private void AfficherBouteilles()
+    {
+        List<Bouteille> bouteillesAffichees = new List<Bouteille>(modeleVue.Bouteilles);
+
+        if (comboBox_Trie.SelectedItem != null)
+        {
+            bouteillesAffichees.Sort(ComparerBouteilles);
+        }
+
+        tableauBouteilles.DataSource = null;
+        tableauBouteilles.DataSource = bouteillesAffichees;
+        messageStatut.Text = modeleVue.MessageStatut;
+    }
+
+    private int ComparerBouteilles(Bouteille premiereBouteille, Bouteille deuxiemeBouteille)
+    {
+        int resultat = 0;
+        string champTrie = "";
+
+        if (comboBox_Trie.SelectedItem is string champSelectionne)
+        {
+            champTrie = champSelectionne;
+        }
+
+        switch (champTrie)
+        {
+            case "Identifiant":
+                resultat = premiereBouteille.Id_Bouteille.CompareTo(deuxiemeBouteille.Id_Bouteille);
+                break;
+            case "Code-barres":
+                resultat = string.Compare(premiereBouteille.CodeBarre, deuxiemeBouteille.CodeBarre,true);
+                break;
+            case "Date d'entrée":
+                DateTime premiereDate = DateTime.MinValue;
+                DateTime deuxiemeDate = DateTime.MinValue;
+
+                if (premiereBouteille.DateEntree != null)
+                {
+                    premiereDate = premiereBouteille.DateEntree.Value;
+                }
+
+                if (deuxiemeBouteille.DateEntree != null)
+                {
+                    deuxiemeDate = deuxiemeBouteille.DateEntree.Value;
+                }
+
+                resultat = premiereDate.CompareTo(deuxiemeDate);
+                break;
+            case "Nom":
+                resultat = string.Compare(
+                    premiereBouteille.Nom,
+                    deuxiemeBouteille.Nom,
+                    true);
+                break;
+            case "Description":
+                resultat = string.Compare(
+                    premiereBouteille.Description,
+                    deuxiemeBouteille.Description,
+                    true);
+                break;
+            case "Prix":
+                decimal premierPrix = 0;
+                decimal deuxiemePrix = 0;
+
+                if (premiereBouteille.Prix != null)
+                {
+                    premierPrix = premiereBouteille.Prix.Value;
+                }
+
+                if (deuxiemeBouteille.Prix != null)
+                {
+                    deuxiemePrix = deuxiemeBouteille.Prix.Value;
+                }
+
+                resultat = premierPrix.CompareTo(deuxiemePrix);
+                break;
+            case "Région":
+                resultat = string.Compare(
+                    premiereBouteille.Region,
+                    deuxiemeBouteille.Region,
+                    true);
+                break;
+            case "Types":
+                resultat = string.Compare(
+                    premiereBouteille.Types,
+                    deuxiemeBouteille.Types,
+                    true);
+                break;
+        }
+
+        if (comboBox_ordre.SelectedItem != null
+            && comboBox_ordre.SelectedItem.ToString() == "Décroissant")
+        {
+            resultat = resultat * -1;
+        }
+
+        return resultat;
     }
 }

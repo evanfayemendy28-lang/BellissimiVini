@@ -40,37 +40,38 @@
             // btn_login
             // 
             btn_login.Font = new Font("Segoe UI", 22F);
-            btn_login.Location = new Point(714, 534);
+            btn_login.Location = new Point(1174, 726);
             btn_login.Name = "btn_login";
-            btn_login.Size = new Size(258, 57);
+            btn_login.Size = new Size(241, 62);
             btn_login.TabIndex = 0;
             btn_login.Text = "se connecter";
             btn_login.UseVisualStyleBackColor = true;
+            btn_login.Click += btn_login_Click;
             // 
             // tbx_username
             // 
             tbx_username.Font = new Font("Segoe UI", 22F);
-            tbx_username.Location = new Point(686, 358);
+            tbx_username.Location = new Point(1118, 527);
             tbx_username.Name = "tbx_username";
             tbx_username.PlaceholderText = "Utilisateur";
-            tbx_username.Size = new Size(309, 47);
+            tbx_username.Size = new Size(353, 47);
             tbx_username.TabIndex = 1;
             // 
             // tbx_password
             // 
             tbx_password.Font = new Font("Segoe UI", 22F);
-            tbx_password.Location = new Point(686, 464);
+            tbx_password.Location = new Point(1118, 632);
             tbx_password.Name = "tbx_password";
             tbx_password.PlaceholderText = "Mot de passe";
-            tbx_password.Size = new Size(309, 47);
+            tbx_password.Size = new Size(353, 47);
             tbx_password.TabIndex = 2;
             // 
             // pictureBox1
             // 
             pictureBox1.BackColor = SystemColors.ControlLight;
-            pictureBox1.Location = new Point(631, 294);
+            pictureBox1.Location = new Point(1063, 473);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(421, 311);
+            pictureBox1.Size = new Size(465, 349);
             pictureBox1.TabIndex = 3;
             pictureBox1.TabStop = false;
             // 
@@ -90,7 +91,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
-            ClientSize = new Size(1684, 910);
+            ClientSize = new Size(2564, 1421);
             Controls.Add(btn_close);
             Controls.Add(tbx_password);
             Controls.Add(tbx_username);

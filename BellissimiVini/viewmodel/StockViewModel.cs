@@ -1,48 +1,71 @@
 using BellissimiVini.Models;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
-using System.Collections.ObjectModel;
 
 namespace BellissimiVini.ViewModels;
 
-public partial class StockViewModel : ObservableObject
+public class StockViewModel
 {
-    private readonly BouteilleModel _bouteilleModel;
+    private readonly BouteilleModel modeleBouteille;
 
-    public StockViewModel(BouteilleModel bouteilleModel)
+    public List<string> ChampsRecherche { get; } = new List<string>
     {
-        _bouteilleModel = bouteilleModel;
+        "Tous les champs",
+        "Identifiant",
+        "Code-barres",
+        "Nom",
+        "Description",
+        "Prix",
+        "Région",
+        "Types"
+    };
+
+    public List<Bouteille> Bouteilles { get; private set; } = new List<Bouteille>();
+    public string MessageStatut { get; private set; } = "";
+    public string MotCle { get; set; } = "";
+    public string ChampRecherche { get; set; } = "Tous les champs";
+
+    public StockViewModel(BouteilleModel modeleBouteille)
+    {
+        this.modeleBouteille = modeleBouteille;
     }
 
-    [ObservableProperty]
-    private ObservableCollection<Bouteille> bouteilles = new();
-
-    [ObservableProperty]
-    private string statusMessage = string.Empty;
-
-    [ObservableProperty]
-    private bool isLoading;
-
-    [RelayCommand]
-    private async Task LoadBouteillesAsync()
+    public void ChargerBouteilles()
     {
-        IsLoading = true;
-        StatusMessage = "Chargement des bouteilles…";
+        try
+        {
+            Bouteilles = modeleBouteille.ChargerToutes();
+            MessageStatut = Bouteilles.Count + " bouteille(s) dans le stock.";
+        }
+        catch (Exception erreur)
+        {
+            Bouteilles = new List<Bouteille>();
+            MessageStatut = "Impossible de charger le stock : " + erreur.Message;
+        }
+    }
+
+    public void RechercherBouteilles()
+    {
+        if (string.IsNullOrWhiteSpace(MotCle))
+        {
+            ChargerBouteilles();
+            return;
+        }
 
         try
         {
-            Bouteilles = new ObservableCollection<Bouteille>(
-                await _bouteilleModel.GetAllAsync());
-            StatusMessage = $"{Bouteilles.Count} bouteille(s) dans le stock.";
+            Bouteilles = modeleBouteille.Rechercher(MotCle, ChampRecherche);
+            MessageStatut = Bouteilles.Count + " résultat(s).";
         }
-        catch (Exception exception)
+        catch (Exception erreur)
         {
-            Bouteilles = new ObservableCollection<Bouteille>();
-            StatusMessage = $"Impossible de charger le stock : {exception.Message}";
+            Bouteilles = new List<Bouteille>();
+            MessageStatut = "Impossible de rechercher les bouteilles : " + erreur.Message;
         }
-        finally
-        {
-            IsLoading = false;
-        }
+    }
+
+    public void EffacerRecherche()
+    {
+        MotCle = "";
+        ChampRecherche = ChampsRecherche[0];
+        ChargerBouteilles();
     }
 }
