@@ -1,3 +1,4 @@
+using BellissimiVini.view;
 using BellissimiVini.ViewModels;
 
 namespace BellissimiVini;
@@ -42,6 +43,20 @@ public partial class MainMenuView : Form
     private void MainMenuView_Load(object sender, EventArgs e)
     {
 
+    }
+
+    private void btn_export_Click(object sender, EventArgs e)
+    {
+
+        var export = new Exportdedonnees();
+        export.FormClosed += (_, _) =>
+        {
+            Show();
+            Activate();
+        };
+
+        Hide();
+        export.Show(this);
     }
 }
 

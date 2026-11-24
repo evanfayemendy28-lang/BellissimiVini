@@ -108,7 +108,7 @@ public partial class StockView : Form
                 resultat = premiereBouteille.Id_Bouteille.CompareTo(deuxiemeBouteille.Id_Bouteille);
                 break;
             case "Code-barres":
-                resultat = string.Compare(premiereBouteille.CodeBarre, deuxiemeBouteille.CodeBarre,true);
+                resultat = string.Compare(premiereBouteille.CodeBarre, deuxiemeBouteille.CodeBarre, true);
                 break;
             case "Date d'entrée":
                 DateTime premiereDate = DateTime.MinValue;
@@ -176,4 +176,6 @@ public partial class StockView : Form
 
         return resultat;
     }
-}
+
+    }
+

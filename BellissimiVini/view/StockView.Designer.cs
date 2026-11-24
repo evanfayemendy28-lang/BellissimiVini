@@ -74,6 +74,7 @@
             btn_back.TabIndex = 2;
             btn_back.Text = "Retour";
             btn_back.UseVisualStyleBackColor = true;
+//            btn_back.Click += btn_back_Click;
             // 
             // groupBox1
             // 
@@ -89,7 +90,6 @@
             // 
             tableauBouteilles.AllowUserToAddRows = false;
             tableauBouteilles.AllowUserToDeleteRows = false;
-            tableauBouteilles.AutoGenerateColumns = true;
             tableauBouteilles.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             tableauBouteilles.Dock = DockStyle.Fill;
             tableauBouteilles.Location = new Point(3, 19);

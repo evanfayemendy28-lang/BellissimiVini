@@ -77,10 +77,10 @@
             // 
             // btn_close
             // 
-            btn_close.Font = new Font("Segoe UI", 16F);
+            btn_close.Font = new Font("Segoe UI", 22F);
             btn_close.Location = new Point(12, 12);
             btn_close.Name = "btn_close";
-            btn_close.Size = new Size(106, 48);
+            btn_close.Size = new Size(133, 57);
             btn_close.TabIndex = 4;
             btn_close.Text = "Quitter";
             btn_close.UseVisualStyleBackColor = true;

@@ -78,6 +78,7 @@
             btn_export.TabIndex = 3;
             btn_export.Text = "Export des données";
             btn_export.UseVisualStyleBackColor = true;
+            btn_export.Click += btn_export_Click;
             // 
             // btn_stock
             // 
@@ -92,10 +93,10 @@
             // 
             // btn_close
             // 
-            btn_close.Font = new Font("Segoe UI", 16F);
+            btn_close.Font = new Font("Segoe UI", 22F);
             btn_close.Location = new Point(25, 14);
             btn_close.Name = "btn_close";
-            btn_close.Size = new Size(105, 44);
+            btn_close.Size = new Size(142, 52);
             btn_close.TabIndex = 5;
             btn_close.Text = "Quitter";
             btn_close.UseVisualStyleBackColor = true;
