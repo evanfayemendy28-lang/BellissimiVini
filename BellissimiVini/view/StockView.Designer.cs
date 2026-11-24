@@ -41,15 +41,17 @@
             textBox_recherche = new TextBox();
             comboBox_Type = new ComboBox();
             comboBox_ordre = new ComboBox();
+            pictureBox1 = new PictureBox();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)tableauBouteilles).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 22F);
-            label1.Location = new Point(732, 60);
+            label1.Location = new Point(1237, 51);
             label1.Name = "label1";
             label1.Size = new Size(88, 41);
             label1.TabIndex = 0;
@@ -74,7 +76,6 @@
             btn_back.TabIndex = 2;
             btn_back.Text = "Retour";
             btn_back.UseVisualStyleBackColor = true;
-//            btn_back.Click += btn_back_Click;
             // 
             // groupBox1
             // 
@@ -164,6 +165,16 @@
             comboBox_ordre.TabIndex = 10;
             comboBox_ordre.SelectedIndexChanged += comboBox_ordre_SelectedIndexChanged;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.BackColor = SystemColors.ControlLight;
+            pictureBox1.BackgroundImage = (Image)resources.GetObject("pictureBox1.BackgroundImage");
+            pictureBox1.Location = new Point(12, 124);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(2530, 840);
+            pictureBox1.TabIndex = 11;
+            pictureBox1.TabStop = false;
+            // 
             // StockView
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -181,11 +192,13 @@
             Controls.Add(btn_back);
             Controls.Add(btn_close);
             Controls.Add(label1);
+            Controls.Add(pictureBox1);
             Name = "StockView";
             Text = "Stock";
             Load += stock_Load;
             groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)tableauBouteilles).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -204,5 +217,6 @@
         private TextBox textBox_recherche;
         private ComboBox comboBox_Type;
         private ComboBox comboBox_ordre;
+        private PictureBox pictureBox1;
     }
 }

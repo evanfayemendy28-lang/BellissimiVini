@@ -41,26 +41,27 @@
             // btn_export
             // 
             btn_export.Font = new Font("Segoe UI", 22F);
-            btn_export.Location = new Point(1147, 750);
+            btn_export.Location = new Point(1111, 744);
             btn_export.Name = "btn_export";
             btn_export.Size = new Size(299, 62);
             btn_export.TabIndex = 4;
             btn_export.Text = "Export fichier csv";
             btn_export.UseVisualStyleBackColor = true;
+            btn_export.Click += btn_export_Click;
             // 
             // pictureBox1
             // 
             pictureBox1.BackColor = SystemColors.ControlLight;
-            pictureBox1.Location = new Point(942, 297);
+            pictureBox1.Location = new Point(905, 471);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(728, 676);
+            pictureBox1.Size = new Size(728, 429);
             pictureBox1.TabIndex = 5;
             pictureBox1.TabStop = false;
             // 
             // btn_import
             // 
             btn_import.Font = new Font("Segoe UI", 22F);
-            btn_import.Location = new Point(1147, 478);
+            btn_import.Location = new Point(1111, 553);
             btn_import.Name = "btn_import";
             btn_import.Size = new Size(299, 100);
             btn_import.TabIndex = 6;
