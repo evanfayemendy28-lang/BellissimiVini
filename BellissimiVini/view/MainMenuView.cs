@@ -1,3 +1,6 @@
+using BellissimiVini.model;
+using BellissimiVini.view;
+using BellissimiVini.viewmodel;
 using BellissimiVini.ViewModels;
 
 namespace BellissimiVini;
@@ -5,10 +8,14 @@ namespace BellissimiVini;
 public partial class MainMenuView : Form
 {
     private readonly StockViewModel _stockViewModel;
-    public MainMenuView(StockViewModel stockViewModel)
+    private readonly StatistiqueViewModel _statistiqueViewModel;
+
+
+    public MainMenuView(StockViewModel stockViewModel, StatistiqueViewModel statistiqueViewModel)
     {
         InitializeComponent();
         _stockViewModel = stockViewModel;
+        _statistiqueViewModel = statistiqueViewModel;
 
         string cheminImage = Path.Combine(
             Application.StartupPath,
@@ -41,6 +48,20 @@ public partial class MainMenuView : Form
 
     private void MainMenuView_Load(object sender, EventArgs e)
     {
+
+    }
+
+    private void btn_statistic_Click(object sender, EventArgs e)
+    {
+        var statistiqueView = new StatistiqueView(_statistiqueViewModel);
+        statistiqueView.FormClosed += (_, _) =>
+        {
+            Show();
+            Activate();
+        };
+
+        Hide();
+        statistiqueView.Show(this);
 
     }
 }

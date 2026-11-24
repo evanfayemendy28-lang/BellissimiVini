@@ -1,4 +1,6 @@
+using BellissimiVini.model;
 using BellissimiVini.Models;
+using BellissimiVini.viewmodel;
 using BellissimiVini.ViewModels;
 
 namespace BellissimiVini
@@ -15,11 +17,18 @@ namespace BellissimiVini
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
+            // Modèles
             var userModel = new UserModel();
-            var loginViewModel = new LoginViewModel(userModel);
             var bouteilleModel = new BouteilleModel();
+            var statistiqueModel = new StatistiqueModel();
+
+            // ViewModels
+            var loginViewModel = new LoginViewModel(userModel);
             var stockViewModel = new StockViewModel(bouteilleModel);
-            Application.Run(new View(loginViewModel, stockViewModel));
+            var statistiqueViewModel = new StatistiqueViewModel(statistiqueModel);
+
+            // Lancement de l'application
+            Application.Run(new View(loginViewModel, stockViewModel, statistiqueViewModel));
         }
     }
 }

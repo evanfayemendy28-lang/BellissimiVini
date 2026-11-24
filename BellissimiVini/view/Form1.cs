@@ -1,3 +1,5 @@
+using BellissimiVini.model;
+using BellissimiVini.viewmodel;
 using BellissimiVini.ViewModels;
 
 namespace BellissimiVini;
@@ -6,13 +8,15 @@ public partial class View : Form
 {
     private readonly LoginViewModel modeleConnexion;
     private readonly StockViewModel modeleStock;
+    private readonly StatistiqueViewModel modelStatistique;
 
-    public View(LoginViewModel modeleConnexion, StockViewModel modeleStock)
+    public View(LoginViewModel modeleConnexion, StockViewModel modeleStock, StatistiqueViewModel modelStatistique)
     {
         InitializeComponent();
 
         this.modeleConnexion = modeleConnexion;
         this.modeleStock = modeleStock;
+        this.modelStatistique = modelStatistique;
 
         tbx_password.UseSystemPasswordChar = true;
         BackgroundImageLayout = ImageLayout.Zoom;
@@ -45,7 +49,7 @@ public partial class View : Form
             return;
         }
 
-        MainMenuView menuPrincipal = new MainMenuView(modeleStock);
+        MainMenuView menuPrincipal = new MainMenuView(modeleStock, modelStatistique);
         menuPrincipal.FormClosed += MenuPrincipal_FormClosed;
 
         Hide();
