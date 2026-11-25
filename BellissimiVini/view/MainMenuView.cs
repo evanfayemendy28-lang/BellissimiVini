@@ -1,4 +1,5 @@
 using BellissimiVini.view;
+using BellissimiVini.viewmodel;
 using BellissimiVini.ViewModels;
 
 namespace BellissimiVini;
@@ -6,15 +7,20 @@ namespace BellissimiVini;
 public partial class MainMenuView : Form
 {
     private readonly StockViewModel _stockViewModel;
+    private readonly StatistiqueViewModel _statistiqueViewModel;
+
     public bool DeconnexionDemandee { get; private set; }
-    public MainMenuView(StockViewModel stockViewModel)
+
+    public MainMenuView(StockViewModel stockViewModel, StatistiqueViewModel statistiqueViewModel)
     {
         InitializeComponent();
         DoubleBuffered = true;
         BackColor = Color.FromArgb(64, 20, 32);
         _stockViewModel = stockViewModel;
+        _statistiqueViewModel = statistiqueViewModel;
         this.FormBorderStyle = FormBorderStyle.None;
         this.WindowState = FormWindowState.Maximized;
+
         string cheminImage = Path.Combine(
             Application.StartupPath,
             "Images",
@@ -53,6 +59,12 @@ public partial class MainMenuView : Form
     {
         DeconnexionDemandee = true;
         Close();
+    }
+
+    private void btn_statistic_Click(object sender, EventArgs e)
+    {
+        using var statistiqueView = new StatistiqueView(_statistiqueViewModel);
+        statistiqueView.ShowDialog(this);
     }
 }
 

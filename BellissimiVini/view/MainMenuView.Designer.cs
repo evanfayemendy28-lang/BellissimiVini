@@ -59,6 +59,7 @@
             btn_statistic.TabIndex = 1;
             btn_statistic.Text = "Statistique";
             btn_statistic.UseVisualStyleBackColor = true;
+            btn_statistic.Click += btn_statistic_Click;
             // 
             // btn_gestion
             // 
