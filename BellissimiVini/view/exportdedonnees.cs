@@ -15,9 +15,12 @@ namespace BellissimiVini.view
 
         public Exportdedonnees()
         {
-            BackgroundImageLayout = ImageLayout.Zoom;
             InitializeComponent();
-
+            DoubleBuffered = true;
+            BackColor = Color.FromArgb(64, 20, 32);
+            BackgroundImageLayout = ImageLayout.Stretch;
+            this.FormBorderStyle = FormBorderStyle.None;
+            this.WindowState = FormWindowState.Maximized;
             string cheminImage = Path.Combine(
             Application.StartupPath,
             "Images",

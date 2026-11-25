@@ -9,9 +9,12 @@ public partial class StockView : Form
 
     public StockView(StockViewModel viewModel)
     {
-        BackgroundImageLayout = ImageLayout.Zoom;
         InitializeComponent();
-
+        DoubleBuffered = true;
+        BackColor = Color.FromArgb(64, 20, 32);
+        BackgroundImageLayout = ImageLayout.Stretch;
+        this.FormBorderStyle = FormBorderStyle.None;
+        this.WindowState = FormWindowState.Maximized;
         modeleVue = viewModel;
 
         btn_close.Click += BoutonQuitter_Click;

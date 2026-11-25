@@ -42,6 +42,10 @@
             comboBox_Type = new ComboBox();
             comboBox_ordre = new ComboBox();
             pictureBox1 = new PictureBox();
+            label2 = new Label();
+            label3 = new Label();
+            label4 = new Label();
+            label5 = new Label();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)tableauBouteilles).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -50,10 +54,12 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 22F);
+            label1.BackColor = Color.Transparent;
+            label1.Font = new Font("Segoe UI", 40F, FontStyle.Bold);
+            label1.ForeColor = SystemColors.ActiveCaptionText;
             label1.Location = new Point(1237, 51);
             label1.Name = "label1";
-            label1.Size = new Size(88, 41);
+            label1.Size = new Size(164, 72);
             label1.TabIndex = 0;
             label1.Text = "stock";
             // 
@@ -82,7 +88,7 @@
             groupBox1.Controls.Add(tableauBouteilles);
             groupBox1.Location = new Point(106, 201);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(2354, 719);
+            groupBox1.Size = new Size(2337, 1040);
             groupBox1.TabIndex = 3;
             groupBox1.TabStop = false;
             groupBox1.Text = "Bouteilles";
@@ -99,7 +105,7 @@
             tableauBouteilles.ReadOnly = true;
             tableauBouteilles.RowHeadersVisible = false;
             tableauBouteilles.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            tableauBouteilles.Size = new Size(2348, 697);
+            tableauBouteilles.Size = new Size(2331, 1018);
             tableauBouteilles.TabIndex = 0;
             // 
             // messageStatut
@@ -117,7 +123,7 @@
             bouton_recherche.Name = "bouton_recherche";
             bouton_recherche.Size = new Size(75, 23);
             bouton_recherche.TabIndex = 4;
-            bouton_recherche.Text = "recherche";
+            bouton_recherche.Text = "Chercher";
             bouton_recherche.UseVisualStyleBackColor = true;
             bouton_recherche.Click += bouton_recherche_Click;
             // 
@@ -171,9 +177,53 @@
             pictureBox1.BackgroundImage = (Image)resources.GetObject("pictureBox1.BackgroundImage");
             pictureBox1.Location = new Point(12, 124);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(2530, 840);
+            pictureBox1.Size = new Size(2540, 1156);
             pictureBox1.TabIndex = 11;
             pictureBox1.TabStop = false;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.BackColor = Color.Transparent;
+            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            label2.Location = new Point(109, 136);
+            label2.Name = "label2";
+            label2.Size = new Size(89, 21);
+            label2.TabIndex = 12;
+            label2.Text = "Recherche";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.BackColor = Color.Transparent;
+            label3.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            label3.Location = new Point(331, 136);
+            label3.Name = "label3";
+            label3.Size = new Size(163, 21);
+            label3.TabIndex = 13;
+            label3.Text = "Categorie recherche";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.BackColor = Color.Transparent;
+            label4.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            label4.Location = new Point(545, 136);
+            label4.Name = "label4";
+            label4.Size = new Size(73, 21);
+            label4.TabIndex = 14;
+            label4.Text = "Trier par";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.BackColor = Color.Transparent;
+            label5.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            label5.Location = new Point(753, 136);
+            label5.Name = "label5";
+            label5.Size = new Size(122, 21);
+            label5.TabIndex = 15;
+            label5.Text = "Trier par ordre ";
             // 
             // StockView
             // 
@@ -181,6 +231,10 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             ClientSize = new Size(2564, 1421);
+            Controls.Add(label5);
+            Controls.Add(label4);
+            Controls.Add(label3);
+            Controls.Add(label2);
             Controls.Add(comboBox_ordre);
             Controls.Add(comboBox_Type);
             Controls.Add(textBox_recherche);
@@ -218,5 +272,9 @@
         private ComboBox comboBox_Type;
         private ComboBox comboBox_ordre;
         private PictureBox pictureBox1;
+        private Label label2;
+        private Label label3;
+        private Label label4;
+        private Label label5;
     }
 }

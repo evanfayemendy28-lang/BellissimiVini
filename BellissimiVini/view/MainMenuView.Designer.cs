@@ -35,6 +35,7 @@
             btn_export = new Button();
             btn_stock = new Button();
             btn_close = new Button();
+            btn_deconnexion = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -102,12 +103,24 @@
             btn_close.UseVisualStyleBackColor = true;
             btn_close.Click += btn_close_Click_1;
             // 
+            // btn_deconnexion
+            // 
+            btn_deconnexion.Font = new Font("Segoe UI", 22F);
+            btn_deconnexion.Location = new Point(2351, 12);
+            btn_deconnexion.Name = "btn_deconnexion";
+            btn_deconnexion.Size = new Size(201, 52);
+            btn_deconnexion.TabIndex = 6;
+            btn_deconnexion.Text = "Déconnexion";
+            btn_deconnexion.UseVisualStyleBackColor = true;
+            btn_deconnexion.Click += btn_deconnexion_Click;
+            // 
             // MainMenuView
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             ClientSize = new Size(2564, 1421);
+            Controls.Add(btn_deconnexion);
             Controls.Add(btn_close);
             Controls.Add(btn_stock);
             Controls.Add(btn_export);
@@ -129,5 +142,6 @@
         private Button btn_export;
         private Button btn_stock;
         private Button btn_close;
+        private Button btn_deconnexion;
     }
 }

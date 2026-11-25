@@ -10,12 +10,15 @@ public partial class View : Form
     public View(LoginViewModel modeleConnexion, StockViewModel modeleStock)
     {
         InitializeComponent();
-
+        DoubleBuffered = true;
+        BackColor = Color.FromArgb(64, 20, 32);
+        this.FormBorderStyle = FormBorderStyle.None;
+        this.WindowState = FormWindowState.Maximized;
         this.modeleConnexion = modeleConnexion;
         this.modeleStock = modeleStock;
 
         tbx_password.UseSystemPasswordChar = true;
-        BackgroundImageLayout = ImageLayout.Zoom;
+        BackgroundImageLayout = ImageLayout.Stretch;
 
         string cheminImage = Path.Combine(
             Application.StartupPath,
@@ -48,12 +51,25 @@ public partial class View : Form
         MainMenuView menuPrincipal = new MainMenuView(modeleStock);
         menuPrincipal.FormClosed += MenuPrincipal_FormClosed;
 
-        Hide();
         menuPrincipal.Show();
+        menuPrincipal.Update();
+        Hide();
     }
 
     private void MenuPrincipal_FormClosed(object? sender, FormClosedEventArgs e)
     {
+        if (sender is MainMenuView { DeconnexionDemandee: true })
+        {
+            modeleConnexion.SeDeconnecter();
+            tbx_username.Clear();
+            tbx_password.Clear();
+
+            Show();
+            Activate();
+            tbx_username.Focus();
+            return;
+        }
+
         Close();
     }
 

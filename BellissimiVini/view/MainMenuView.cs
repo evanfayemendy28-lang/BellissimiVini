@@ -6,11 +6,15 @@ namespace BellissimiVini;
 public partial class MainMenuView : Form
 {
     private readonly StockViewModel _stockViewModel;
+    public bool DeconnexionDemandee { get; private set; }
     public MainMenuView(StockViewModel stockViewModel)
     {
         InitializeComponent();
+        DoubleBuffered = true;
+        BackColor = Color.FromArgb(64, 20, 32);
         _stockViewModel = stockViewModel;
-
+        this.FormBorderStyle = FormBorderStyle.None;
+        this.WindowState = FormWindowState.Maximized;
         string cheminImage = Path.Combine(
             Application.StartupPath,
             "Images",
@@ -19,20 +23,13 @@ public partial class MainMenuView : Form
         pictureBox1.Image = Image.FromFile(cheminImage);
         pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
         pictureBox1.SendToBack();
-        BackgroundImageLayout = ImageLayout.Zoom;
+        BackgroundImageLayout = ImageLayout.Stretch;
     }
     private void btn_stock_Click(object sender, EventArgs e)
     {
 
-        var stockView = new StockView(_stockViewModel);
-        stockView.FormClosed += (_, _) =>
-        {
-            Show();
-            Activate();
-        };
-
-        Hide();
-        stockView.Show(this);
+        using var stockView = new StockView(_stockViewModel);
+        stockView.ShowDialog(this);
     }
 
     private void btn_close_Click_1(object sender, EventArgs e)
@@ -48,15 +45,14 @@ public partial class MainMenuView : Form
     private void btn_export_Click(object sender, EventArgs e)
     {
 
-        var export = new Exportdedonnees();
-        export.FormClosed += (_, _) =>
-        {
-            Show();
-            Activate();
-        };
+        using var export = new Exportdedonnees();
+        export.ShowDialog(this);
+    }
 
-        Hide();
-        export.Show(this);
+    private void btn_deconnexion_Click(object? sender, EventArgs e)
+    {
+        DeconnexionDemandee = true;
+        Close();
     }
 }
 

@@ -54,4 +54,12 @@ public class LoginViewModel
             Message = "Erreur pendant la connexion : " + erreur.Message;
         }
     }
+
+    public void SeDeconnecter()
+    {
+        UtilisateurConnecte = null;
+        MotDePasse = string.Empty;
+        NomUtilisateur = string.Empty;
+        Message = string.Empty;
+    }
 }
