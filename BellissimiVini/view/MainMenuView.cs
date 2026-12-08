@@ -69,8 +69,7 @@ public partial class MainMenuView : Form
 
     private void btn_gestion_comptes_Click(object sender, EventArgs e)
     {
-        using var gestionComptes = new GestionComptesView();
-        gestionComptes.ShowDialog(this);
+        
     }
 }
 

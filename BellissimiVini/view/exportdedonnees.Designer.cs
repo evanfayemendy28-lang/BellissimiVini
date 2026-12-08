@@ -52,6 +52,7 @@
             // pictureBox1
             // 
             pictureBox1.BackColor = SystemColors.ControlLight;
+            pictureBox1.BackgroundImage = (Image)resources.GetObject("pictureBox1.BackgroundImage");
             pictureBox1.Location = new Point(905, 471);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(728, 429);

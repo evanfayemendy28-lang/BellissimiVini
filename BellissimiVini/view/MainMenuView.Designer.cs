@@ -36,7 +36,6 @@
             btn_stock = new Button();
             btn_close = new Button();
             btn_deconnexion = new Button();
-            btn_gestion_comptes = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -116,24 +115,12 @@
             btn_deconnexion.UseVisualStyleBackColor = true;
             btn_deconnexion.Click += btn_deconnexion_Click;
             // 
-            // btn_gestion_comptes
-            // 
-            btn_gestion_comptes.Font = new Font("Segoe UI", 22F);
-            btn_gestion_comptes.Location = new Point(1004, 1152);
-            btn_gestion_comptes.Name = "btn_gestion_comptes";
-            btn_gestion_comptes.Size = new Size(567, 89);
-            btn_gestion_comptes.TabIndex = 7;
-            btn_gestion_comptes.Text = "Gestion des comptes";
-            btn_gestion_comptes.UseVisualStyleBackColor = true;
-            btn_gestion_comptes.Click += btn_gestion_comptes_Click;
-            // 
             // MainMenuView
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             ClientSize = new Size(2564, 1421);
-            Controls.Add(btn_gestion_comptes);
             Controls.Add(btn_deconnexion);
             Controls.Add(btn_close);
             Controls.Add(btn_stock);
@@ -157,6 +144,5 @@
         private Button btn_stock;
         private Button btn_close;
         private Button btn_deconnexion;
-        private Button btn_gestion_comptes;
     }
 }
