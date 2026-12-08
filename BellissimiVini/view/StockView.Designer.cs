@@ -152,6 +152,7 @@
             textBox_recherche.Name = "textBox_recherche";
             textBox_recherche.Size = new Size(201, 23);
             textBox_recherche.TabIndex = 6;
+//            textBox_recherche.TextChanged += this.textBox_recherche_TextChanged;
             // 
             // comboBox_Type
             // 
@@ -160,6 +161,7 @@
             comboBox_Type.Name = "comboBox_Type";
             comboBox_Type.Size = new Size(193, 23);
             comboBox_Type.TabIndex = 7;
+     //       comboBox_Type.SelectedIndexChanged += this.comboBox_Type_SelectedIndexChanged;
             // 
             // comboBox_ordre
             // 
@@ -191,6 +193,7 @@
             label2.Size = new Size(89, 21);
             label2.TabIndex = 12;
             label2.Text = "Recherche";
+        //    label2.Click += this.label2_Click;
             // 
             // label3
             // 
@@ -202,6 +205,7 @@
             label3.Size = new Size(163, 21);
             label3.TabIndex = 13;
             label3.Text = "Categorie recherche";
+      //      label3.Click += this.label3_Click;
             // 
             // label4
             // 
@@ -213,6 +217,7 @@
             label4.Size = new Size(73, 21);
             label4.TabIndex = 14;
             label4.Text = "Trier par";
+    //        label4.Click += this.label4_Click;
             // 
             // label5
             // 
@@ -224,6 +229,7 @@
             label5.Size = new Size(122, 21);
             label5.TabIndex = 15;
             label5.Text = "Trier par ordre ";
+            label5.Click += label5_Click;
             // 
             // StockView
             // 

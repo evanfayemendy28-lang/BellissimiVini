@@ -46,6 +46,7 @@ public class LoginViewModel
             {
                 Message = "Connexion réussie. Bonjour " +
                     UtilisateurConnecte.email + ".";
+                modeleUtilisateur.EnregistrerConnexion(UtilisateurConnecte.Id_Utilisateur);
             }
         }
         catch (Exception erreur)

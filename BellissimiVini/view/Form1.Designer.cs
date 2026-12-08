@@ -56,6 +56,7 @@
             tbx_username.PlaceholderText = "Utilisateur";
             tbx_username.Size = new Size(353, 47);
             tbx_username.TabIndex = 1;
+        //    tbx_username.TextChanged += tbx_username_TextChanged;
             // 
             // tbx_password
             // 
@@ -69,9 +70,9 @@
             // pictureBox1
             // 
             pictureBox1.BackColor = SystemColors.ControlLight;
-            pictureBox1.Location = new Point(1063, 473);
+            pictureBox1.Location = new Point(997, 449);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(465, 349);
+            pictureBox1.Size = new Size(594, 446);
             pictureBox1.TabIndex = 3;
             pictureBox1.TabStop = false;
             // 
@@ -99,7 +100,7 @@
             Controls.Add(pictureBox1);
             Name = "View";
             Text = "View";
-            Load += View_Load;
+          //  Load += View_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();

@@ -21,12 +21,6 @@ namespace BellissimiVini.view
             BackgroundImageLayout = ImageLayout.Stretch;
             this.FormBorderStyle = FormBorderStyle.None;
             this.WindowState = FormWindowState.Maximized;
-            string cheminImage = Path.Combine(
-            Application.StartupPath,
-            "Images",
-            "fond-bordeaux.png");
-
-            pictureBox1.Image = Image.FromFile(cheminImage);
             pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox1.SendToBack();
         }

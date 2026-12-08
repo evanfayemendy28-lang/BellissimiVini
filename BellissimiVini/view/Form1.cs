@@ -81,9 +81,4 @@ public partial class View : Form
     {
         Application.Exit();
     }
-
-    private void View_Load(object sender, EventArgs e)
-    {
-
-    }
 }

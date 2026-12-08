@@ -7,6 +7,9 @@
     <Compile Update="view\Form1.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="view\Gestion_comptes.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="view\MainMenuView.cs">
       <SubType>Form</SubType>
     </Compile>

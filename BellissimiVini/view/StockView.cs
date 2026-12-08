@@ -180,5 +180,9 @@ public partial class StockView : Form
         return resultat;
     }
 
+    private void label5_Click(object sender, EventArgs e)
+    {
+
     }
+}
 
