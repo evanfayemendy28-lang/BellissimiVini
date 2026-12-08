@@ -59,5 +59,25 @@ namespace BellissimiVini.Properties {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Recherche une ressource localisée de type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap fond_projet_vin {
+            get {
+                object obj = ResourceManager.GetObject("fond-projet-vin", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Recherche une ressource localisée de type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Texture_bordeaux_veloutée_subtile {
+            get {
+                object obj = ResourceManager.GetObject("Texture bordeaux veloutée subtile", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }

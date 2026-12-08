@@ -9,13 +9,19 @@ public partial class MainMenuView : Form
 {
     private readonly StockViewModel _stockViewModel;
     private readonly StatistiqueViewModel _statistiqueViewModel;
+    private readonly EmplacementViewModel _emplacementViewModel;
+    private readonly BouteilleViewModel _bouteilleViewModel;
+    private readonly int _idUtilisateur;
 
 
-    public MainMenuView(StockViewModel stockViewModel, StatistiqueViewModel statistiqueViewModel)
+    public MainMenuView(StockViewModel stockViewModel, StatistiqueViewModel statistiqueViewModel, EmplacementViewModel emplacementViewModel, BouteilleViewModel bouteilleViewModel, int idUtilisateur)
     {
         InitializeComponent();
         _stockViewModel = stockViewModel;
         _statistiqueViewModel = statistiqueViewModel;
+        _emplacementViewModel = emplacementViewModel;
+        _bouteilleViewModel = bouteilleViewModel;
+        _idUtilisateur = idUtilisateur;
 
         string cheminImage = Path.Combine(
             Application.StartupPath,
@@ -63,6 +69,22 @@ public partial class MainMenuView : Form
         Hide();
         statistiqueView.Show(this);
 
+    }
+
+    private void btn_gestion_Click(object sender, EventArgs e)
+    {
+        var gestionCaveView = new GestionCaveView(
+            _emplacementViewModel,
+            _bouteilleViewModel,
+            _idUtilisateur);
+        gestionCaveView.FormClosed += (_, _) =>
+        {
+            Show();
+            Activate();
+        };
+
+        Hide();
+        gestionCaveView.Show(this);
     }
 }
 

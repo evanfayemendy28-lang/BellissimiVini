@@ -151,6 +151,7 @@
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
+            BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1084, 661);
             Controls.Add(btnActualiser);
             Controls.Add(btnRetour);
@@ -163,7 +164,7 @@
             Controls.Add(lblTitre);
             MinimumSize = new Size(1100, 700);
             Name = "StatistiqueView";
-            Text = "StatistiqueView";
+            Text = "Statistiques";
             ((System.ComponentModel.ISupportInitialize)dgvRegions).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvTypes).EndInit();
             ResumeLayout(false);

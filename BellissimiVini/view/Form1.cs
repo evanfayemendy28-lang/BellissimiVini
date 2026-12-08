@@ -9,14 +9,23 @@ public partial class View : Form
     private readonly LoginViewModel modeleConnexion;
     private readonly StockViewModel modeleStock;
     private readonly StatistiqueViewModel modelStatistique;
+    private readonly EmplacementViewModel modeleEmplacement;
+    private readonly BouteilleViewModel modeleBouteilleCave;
 
-    public View(LoginViewModel modeleConnexion, StockViewModel modeleStock, StatistiqueViewModel modelStatistique)
+    public View(
+        LoginViewModel modeleConnexion,
+        StockViewModel modeleStock,
+        StatistiqueViewModel modelStatistique,
+        EmplacementViewModel modeleEmplacement,
+        BouteilleViewModel modeleBouteilleCave)
     {
         InitializeComponent();
 
         this.modeleConnexion = modeleConnexion;
         this.modeleStock = modeleStock;
         this.modelStatistique = modelStatistique;
+        this.modeleEmplacement = modeleEmplacement;
+        this.modeleBouteilleCave = modeleBouteilleCave;
 
         tbx_password.UseSystemPasswordChar = true;
         BackgroundImageLayout = ImageLayout.Zoom;
@@ -49,7 +58,12 @@ public partial class View : Form
             return;
         }
 
-        MainMenuView menuPrincipal = new MainMenuView(modeleStock, modelStatistique);
+        MainMenuView menuPrincipal = new MainMenuView(
+            modeleStock,
+            modelStatistique,
+            modeleEmplacement,
+            modeleBouteilleCave,
+            modeleConnexion.UtilisateurConnecte.Id_Utilisateur);
         menuPrincipal.FormClosed += MenuPrincipal_FormClosed;
 
         Hide();

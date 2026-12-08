@@ -56,7 +56,7 @@
             btn_statistic.Name = "btn_statistic";
             btn_statistic.Size = new Size(369, 57);
             btn_statistic.TabIndex = 1;
-            btn_statistic.Text = "Statistique";
+            btn_statistic.Text = "Statistiques";
             btn_statistic.UseVisualStyleBackColor = true;
             btn_statistic.Click += btn_statistic_Click;
             // 
@@ -69,6 +69,7 @@
             btn_gestion.TabIndex = 2;
             btn_gestion.Text = "Gestion de la cave";
             btn_gestion.UseVisualStyleBackColor = true;
+            btn_gestion.Click += btn_gestion_Click;
             // 
             // btn_export
             // 
@@ -107,6 +108,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
+            BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(2564, 1421);
             Controls.Add(btn_close);
             Controls.Add(btn_stock);

@@ -4,6 +4,12 @@
     <Compile Update="view\Form1.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="view\GestionBouteillesView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="view\GestionCaveView.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="view\MainMenuView.cs">
       <SubType>Form</SubType>
     </Compile>
