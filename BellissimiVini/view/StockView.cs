@@ -9,9 +9,12 @@ public partial class StockView : Form
 
     public StockView(StockViewModel viewModel)
     {
-        BackgroundImageLayout = ImageLayout.Zoom;
         InitializeComponent();
-
+        DoubleBuffered = true;
+        BackColor = Color.FromArgb(64, 20, 32);
+        BackgroundImageLayout = ImageLayout.Stretch;
+        this.FormBorderStyle = FormBorderStyle.None;
+        this.WindowState = FormWindowState.Maximized;
         modeleVue = viewModel;
 
         btn_close.Click += BoutonQuitter_Click;
@@ -108,7 +111,7 @@ public partial class StockView : Form
                 resultat = premiereBouteille.Id_Bouteille.CompareTo(deuxiemeBouteille.Id_Bouteille);
                 break;
             case "Code-barres":
-                resultat = string.Compare(premiereBouteille.CodeBarre, deuxiemeBouteille.CodeBarre,true);
+                resultat = string.Compare(premiereBouteille.CodeBarre, deuxiemeBouteille.CodeBarre, true);
                 break;
             case "Date d'entrée":
                 DateTime premiereDate = DateTime.MinValue;
@@ -176,4 +179,10 @@ public partial class StockView : Form
 
         return resultat;
     }
+
+    private void label5_Click(object sender, EventArgs e)
+    {
+
+    }
 }
+

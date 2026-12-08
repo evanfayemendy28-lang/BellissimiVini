@@ -35,6 +35,7 @@
             btn_export = new Button();
             btn_stock = new Button();
             btn_close = new Button();
+            btn_deconnexion = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -52,9 +53,9 @@
             // btn_statistic
             // 
             btn_statistic.Font = new Font("Segoe UI", 22F);
-            btn_statistic.Location = new Point(1088, 233);
+            btn_statistic.Location = new Point(1004, 201);
             btn_statistic.Name = "btn_statistic";
-            btn_statistic.Size = new Size(369, 57);
+            btn_statistic.Size = new Size(567, 89);
             btn_statistic.TabIndex = 1;
             btn_statistic.Text = "Statistiques";
             btn_statistic.UseVisualStyleBackColor = true;
@@ -63,9 +64,9 @@
             // btn_gestion
             // 
             btn_gestion.Font = new Font("Segoe UI", 22F);
-            btn_gestion.Location = new Point(1088, 366);
+            btn_gestion.Location = new Point(1004, 423);
             btn_gestion.Name = "btn_gestion";
-            btn_gestion.Size = new Size(369, 57);
+            btn_gestion.Size = new Size(567, 89);
             btn_gestion.TabIndex = 2;
             btn_gestion.Text = "Gestion de la cave";
             btn_gestion.UseVisualStyleBackColor = true;
@@ -74,19 +75,20 @@
             // btn_export
             // 
             btn_export.Font = new Font("Segoe UI", 22F);
-            btn_export.Location = new Point(1088, 508);
+            btn_export.Location = new Point(1004, 671);
             btn_export.Name = "btn_export";
-            btn_export.Size = new Size(369, 57);
+            btn_export.Size = new Size(567, 89);
             btn_export.TabIndex = 3;
             btn_export.Text = "Export des données";
             btn_export.UseVisualStyleBackColor = true;
+            btn_export.Click += btn_export_Click;
             // 
             // btn_stock
             // 
             btn_stock.Font = new Font("Segoe UI", 22F);
-            btn_stock.Location = new Point(1088, 652);
+            btn_stock.Location = new Point(1004, 907);
             btn_stock.Name = "btn_stock";
-            btn_stock.Size = new Size(369, 57);
+            btn_stock.Size = new Size(567, 89);
             btn_stock.TabIndex = 4;
             btn_stock.Text = "Stock";
             btn_stock.UseVisualStyleBackColor = true;
@@ -94,14 +96,25 @@
             // 
             // btn_close
             // 
-            btn_close.Font = new Font("Segoe UI", 16F);
+            btn_close.Font = new Font("Segoe UI", 22F);
             btn_close.Location = new Point(25, 14);
             btn_close.Name = "btn_close";
-            btn_close.Size = new Size(105, 44);
+            btn_close.Size = new Size(142, 52);
             btn_close.TabIndex = 5;
             btn_close.Text = "Quitter";
             btn_close.UseVisualStyleBackColor = true;
             btn_close.Click += btn_close_Click_1;
+            // 
+            // btn_deconnexion
+            // 
+            btn_deconnexion.Font = new Font("Segoe UI", 22F);
+            btn_deconnexion.Location = new Point(2351, 12);
+            btn_deconnexion.Name = "btn_deconnexion";
+            btn_deconnexion.Size = new Size(201, 52);
+            btn_deconnexion.TabIndex = 6;
+            btn_deconnexion.Text = "Déconnexion";
+            btn_deconnexion.UseVisualStyleBackColor = true;
+            btn_deconnexion.Click += btn_deconnexion_Click;
             // 
             // MainMenuView
             // 
@@ -110,6 +123,7 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(2564, 1421);
+            Controls.Add(btn_deconnexion);
             Controls.Add(btn_close);
             Controls.Add(btn_stock);
             Controls.Add(btn_export);
@@ -131,5 +145,6 @@
         private Button btn_export;
         private Button btn_stock;
         private Button btn_close;
+        private Button btn_deconnexion;
     }
 }

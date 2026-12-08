@@ -56,6 +56,7 @@
             tbx_username.PlaceholderText = "Utilisateur";
             tbx_username.Size = new Size(353, 47);
             tbx_username.TabIndex = 1;
+        //    tbx_username.TextChanged += tbx_username_TextChanged;
             // 
             // tbx_password
             // 
@@ -69,18 +70,18 @@
             // pictureBox1
             // 
             pictureBox1.BackColor = SystemColors.ControlLight;
-            pictureBox1.Location = new Point(1063, 473);
+            pictureBox1.Location = new Point(997, 449);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(465, 349);
+            pictureBox1.Size = new Size(594, 446);
             pictureBox1.TabIndex = 3;
             pictureBox1.TabStop = false;
             // 
             // btn_close
             // 
-            btn_close.Font = new Font("Segoe UI", 16F);
+            btn_close.Font = new Font("Segoe UI", 22F);
             btn_close.Location = new Point(12, 12);
             btn_close.Name = "btn_close";
-            btn_close.Size = new Size(106, 48);
+            btn_close.Size = new Size(133, 57);
             btn_close.TabIndex = 4;
             btn_close.Text = "Quitter";
             btn_close.UseVisualStyleBackColor = true;
@@ -100,7 +101,7 @@
             Controls.Add(pictureBox1);
             Name = "View";
             Text = "View";
-            Load += View_Load;
+          //  Load += View_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();

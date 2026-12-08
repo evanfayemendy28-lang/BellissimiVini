@@ -33,7 +33,7 @@ public class StockViewModel
         try
         {
             Bouteilles = modeleBouteille.ChargerToutes();
-            MessageStatut = Bouteilles.Count + " bouteille(s) dans le stock.";
+            MessageStatut = "";
         }
         catch (Exception erreur)
         {

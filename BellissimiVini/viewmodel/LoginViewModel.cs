@@ -46,6 +46,7 @@ public class LoginViewModel
             {
                 Message = "Connexion réussie. Bonjour " +
                     UtilisateurConnecte.email + ".";
+                modeleUtilisateur.EnregistrerConnexion(UtilisateurConnecte.Id_Utilisateur);
             }
         }
         catch (Exception erreur)
@@ -53,5 +54,13 @@ public class LoginViewModel
             UtilisateurConnecte = null;
             Message = "Erreur pendant la connexion : " + erreur.Message;
         }
+    }
+
+    public void SeDeconnecter()
+    {
+        UtilisateurConnecte = null;
+        MotDePasse = string.Empty;
+        NomUtilisateur = string.Empty;
+        Message = string.Empty;
     }
 }

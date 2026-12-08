@@ -20,7 +20,10 @@ public partial class View : Form
         BouteilleViewModel modeleBouteilleCave)
     {
         InitializeComponent();
-
+        DoubleBuffered = true;
+        BackColor = Color.FromArgb(64, 20, 32);
+        this.FormBorderStyle = FormBorderStyle.None;
+        this.WindowState = FormWindowState.Maximized;
         this.modeleConnexion = modeleConnexion;
         this.modeleStock = modeleStock;
         this.modelStatistique = modelStatistique;
@@ -28,7 +31,7 @@ public partial class View : Form
         this.modeleBouteilleCave = modeleBouteilleCave;
 
         tbx_password.UseSystemPasswordChar = true;
-        BackgroundImageLayout = ImageLayout.Zoom;
+        BackgroundImageLayout = ImageLayout.Stretch;
 
         string cheminImage = Path.Combine(
             Application.StartupPath,
@@ -66,22 +69,30 @@ public partial class View : Form
             modeleConnexion.UtilisateurConnecte.Id_Utilisateur);
         menuPrincipal.FormClosed += MenuPrincipal_FormClosed;
 
-        Hide();
         menuPrincipal.Show();
+        menuPrincipal.Update();
+        Hide();
     }
 
     private void MenuPrincipal_FormClosed(object? sender, FormClosedEventArgs e)
     {
+        if (sender is MainMenuView { DeconnexionDemandee: true })
+        {
+            modeleConnexion.SeDeconnecter();
+            tbx_username.Clear();
+            tbx_password.Clear();
+
+            Show();
+            Activate();
+            tbx_username.Focus();
+            return;
+        }
+
         Close();
     }
 
     private void btn_close_Click(object? sender, EventArgs e)
     {
         Application.Exit();
-    }
-
-    private void View_Load(object sender, EventArgs e)
-    {
-
     }
 }

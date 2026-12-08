@@ -1,4 +1,3 @@
-using BellissimiVini.model;
 using BellissimiVini.view;
 using BellissimiVini.viewmodel;
 using BellissimiVini.ViewModels;
@@ -13,15 +12,20 @@ public partial class MainMenuView : Form
     private readonly BouteilleViewModel _bouteilleViewModel;
     private readonly int _idUtilisateur;
 
+    public bool DeconnexionDemandee { get; private set; }
 
     public MainMenuView(StockViewModel stockViewModel, StatistiqueViewModel statistiqueViewModel, EmplacementViewModel emplacementViewModel, BouteilleViewModel bouteilleViewModel, int idUtilisateur)
     {
         InitializeComponent();
+        DoubleBuffered = true;
+        BackColor = Color.FromArgb(64, 20, 32);
         _stockViewModel = stockViewModel;
         _statistiqueViewModel = statistiqueViewModel;
         _emplacementViewModel = emplacementViewModel;
         _bouteilleViewModel = bouteilleViewModel;
         _idUtilisateur = idUtilisateur;
+        this.FormBorderStyle = FormBorderStyle.None;
+        this.WindowState = FormWindowState.Maximized;
 
         string cheminImage = Path.Combine(
             Application.StartupPath,
@@ -31,20 +35,13 @@ public partial class MainMenuView : Form
         pictureBox1.Image = Image.FromFile(cheminImage);
         pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
         pictureBox1.SendToBack();
-        BackgroundImageLayout = ImageLayout.Zoom;
+        BackgroundImageLayout = ImageLayout.Stretch;
     }
     private void btn_stock_Click(object sender, EventArgs e)
     {
 
-        var stockView = new StockView(_stockViewModel);
-        stockView.FormClosed += (_, _) =>
-        {
-            Show();
-            Activate();
-        };
-
-        Hide();
-        stockView.Show(this);
+        using var stockView = new StockView(_stockViewModel);
+        stockView.ShowDialog(this);
     }
 
     private void btn_close_Click_1(object sender, EventArgs e)
@@ -57,18 +54,28 @@ public partial class MainMenuView : Form
 
     }
 
+    private void btn_export_Click(object sender, EventArgs e)
+    {
+
+        using var export = new Exportdedonnees();
+        export.ShowDialog(this);
+    }
+
+    private void btn_deconnexion_Click(object? sender, EventArgs e)
+    {
+        DeconnexionDemandee = true;
+        Close();
+    }
+
     private void btn_statistic_Click(object sender, EventArgs e)
     {
-        var statistiqueView = new StatistiqueView(_statistiqueViewModel);
-        statistiqueView.FormClosed += (_, _) =>
-        {
-            Show();
-            Activate();
-        };
+        using var statistiqueView = new StatistiqueView(_statistiqueViewModel);
+        statistiqueView.ShowDialog(this);
+    }
 
-        Hide();
-        statistiqueView.Show(this);
-
+    private void btn_gestion_comptes_Click(object sender, EventArgs e)
+    {
+        
     }
 
     private void btn_gestion_Click(object sender, EventArgs e)
