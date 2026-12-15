@@ -69,8 +69,15 @@ public partial class MainMenuView : Form
 
     private void btn_statistic_Click(object sender, EventArgs e)
     {
-        using var statistiqueView = new StatistiqueView(_statistiqueViewModel);
-        statistiqueView.ShowDialog(this);
+        var statistiqueView = new StatistiqueView(_statistiqueViewModel);
+        statistiqueView.FormClosed += (_, _) =>
+        {
+            Show();
+            Activate();
+        };
+
+        Hide();
+        statistiqueView.Show(this);
     }
 
     private void btn_gestion_comptes_Click(object sender, EventArgs e)

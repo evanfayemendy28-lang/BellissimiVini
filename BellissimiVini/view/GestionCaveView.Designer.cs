@@ -79,18 +79,10 @@
             dgvEmplacement.AccessibleName = "";
             dgvEmplacement.AllowUserToAddRows = false;
             dgvEmplacement.AllowUserToDeleteRows = false;
-            dgvEmplacement.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            dgvEmplacement.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvEmplacement.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEmplacement.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             dgvEmplacement.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvEmplacement.Columns.AddRange(new DataGridViewColumn[]
-            {
-                new DataGridViewTextBoxColumn { Name = "colZone", HeaderText = "Zone" },
-                new DataGridViewTextBoxColumn { Name = "colRangee", HeaderText = "Rangée" },
-                new DataGridViewTextBoxColumn { Name = "colColonne", HeaderText = "Colonne" },
-                new DataGridViewTextBoxColumn { Name = "colBouteilles", HeaderText = "Bouteilles" },
-                new DataGridViewTextBoxColumn { Name = "colCapacite", HeaderText = "Capacité" }
-            });
             dgvEmplacement.Location = new Point(20, 75);
             dgvEmplacement.Name = "dgvEmplacement";
             dgvEmplacement.ReadOnly = true;
@@ -238,6 +230,7 @@
             // 
             // btnRetour
             // 
+            btnRetour.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnRetour.Location = new Point(917, 605);
             btnRetour.Name = "btnRetour";
             btnRetour.Size = new Size(155, 35);
@@ -250,7 +243,6 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoSize = true;
             BackgroundImage = Properties.Resources.fond_projet_vin;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1084, 661);

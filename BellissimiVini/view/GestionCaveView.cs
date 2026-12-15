@@ -17,6 +17,7 @@ namespace BellissimiVini.view
         public GestionCaveView(EmplacementViewModel viewModel, BouteilleViewModel bouteilleViewModel, int idUtilisateur)
         {
             InitializeComponent();
+            ConfigurerColonnes();
             _viewModel = viewModel;
             _bouteilleViewModel = bouteilleViewModel;
             _idUtilisateur = idUtilisateur;
@@ -28,6 +29,17 @@ namespace BellissimiVini.view
             nudColonne.Maximum = decimal.MaxValue;
             nudCapacite.Maximum = decimal.MaxValue;
             Load += (_, _) => ChargerDonnees();
+        }
+
+        private void ConfigurerColonnes()
+        {
+            dgvEmplacement.Columns.Clear();
+            dgvEmplacement.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvEmplacement.Columns.Add("colZone", "Zone");
+            dgvEmplacement.Columns.Add("colRangee", "Rangée");
+            dgvEmplacement.Columns.Add("colColonne", "Colonne");
+            dgvEmplacement.Columns.Add("colBouteilles", "Bouteilles");
+            dgvEmplacement.Columns.Add("colCapacite", "Capacité");
         }
 
         private void btnGestionBouteilles_Click(object sender, EventArgs e)
@@ -183,16 +195,9 @@ namespace BellissimiVini.view
 
         private void OuvrirGestionBouteilles()
         {
-            var gestionBouteillesView = new GestionBouteillesView(_bouteilleViewModel, _idUtilisateur);
-            gestionBouteillesView.FormClosed += (_, _) =>
-            {
-                Show();
-                Activate();
-                ChargerDonnees();
-            };
-
-            Hide();
-            gestionBouteillesView.Show(this);
+            using var gestionBouteillesView = new GestionBouteillesView(_bouteilleViewModel, _idUtilisateur);
+            gestionBouteillesView.ShowDialog(this);
+            ChargerDonnees();
         }
     }
 }

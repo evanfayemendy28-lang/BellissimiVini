@@ -148,8 +148,6 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoSize = true;
-            AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1084, 661);
@@ -164,7 +162,9 @@
             Controls.Add(lblTitre);
             MinimumSize = new Size(1100, 700);
             Name = "StatistiqueView";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Statistiques";
+            WindowState = FormWindowState.Maximized;
             ((System.ComponentModel.ISupportInitialize)dgvRegions).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvTypes).EndInit();
             ResumeLayout(false);

@@ -64,7 +64,7 @@
             dgvBouteille.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvBouteille.Location = new Point(20, 75);
             dgvBouteille.Name = "dgvBouteille";
-            dgvBouteille.Size = new Size(680, 540);
+            dgvBouteille.Size = new Size(624, 540);
             dgvBouteille.TabIndex = 1;
             // 
             // gbStock
@@ -80,9 +80,9 @@
             gbStock.Controls.Add(lblEmplacement);
             gbStock.Controls.Add(lblVin);
             gbStock.ForeColor = Color.White;
-            gbStock.Location = new Point(720, 75);
+            gbStock.Location = new Point(650, 75);
             gbStock.Name = "gbStock";
-            gbStock.Size = new Size(350, 320);
+            gbStock.Size = new Size(420, 320);
             gbStock.TabIndex = 2;
             gbStock.TabStop = false;
             gbStock.Text = "Entrée en stock";
@@ -92,7 +92,7 @@
             cbEmplacement.FormattingEnabled = true;
             cbEmplacement.Location = new Point(20, 144);
             cbEmplacement.Name = "cbEmplacement";
-            cbEmplacement.Size = new Size(300, 23);
+            cbEmplacement.Size = new Size(380, 23);
             cbEmplacement.TabIndex = 9;
             cbEmplacement.SelectedIndexChanged += cbEmplacement_SelectedIndexChanged;
             // 
@@ -101,16 +101,16 @@
             cbVin.FormattingEnabled = true;
             cbVin.Location = new Point(20, 60);
             cbVin.Name = "cbVin";
-            cbVin.Size = new Size(300, 23);
+            cbVin.Size = new Size(380, 23);
             cbVin.TabIndex = 8;
             cbVin.SelectedIndexChanged += cbVin_SelectedIndexChanged;
             // 
             // btnSortie
             // 
             btnSortie.ForeColor = Color.Black;
-            btnSortie.Location = new Point(175, 255);
+            btnSortie.Location = new Point(225, 255);
             btnSortie.Name = "btnSortie";
-            btnSortie.Size = new Size(145, 38);
+            btnSortie.Size = new Size(175, 38);
             btnSortie.TabIndex = 7;
             btnSortie.Text = "Sortir du stock";
             btnSortie.UseVisualStyleBackColor = true;
@@ -121,7 +121,7 @@
             btnEntree.ForeColor = Color.Black;
             btnEntree.Location = new Point(20, 255);
             btnEntree.Name = "btnEntree";
-            btnEntree.Size = new Size(145, 38);
+            btnEntree.Size = new Size(175, 38);
             btnEntree.TabIndex = 6;
             btnEntree.Text = "Enregistrer l'entrée";
             btnEntree.UseVisualStyleBackColor = true;
@@ -133,7 +133,7 @@
             nudQuantite.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             nudQuantite.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudQuantite.Name = "nudQuantite";
-            nudQuantite.Size = new Size(300, 23);
+            nudQuantite.Size = new Size(380, 23);
             nudQuantite.TabIndex = 5;
             nudQuantite.Value = new decimal(new int[] { 1, 0, 0, 0 });
             nudQuantite.ValueChanged += nudQuantite_ValueChanged;
@@ -171,6 +171,7 @@
             // 
             // lblAideSortie
             // 
+            lblAideSortie.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblAideSortie.AutoSize = true;
             lblAideSortie.BackColor = Color.Transparent;
             lblAideSortie.Location = new Point(720, 415);
@@ -193,6 +194,7 @@
             // 
             // btnRetour
             // 
+            btnRetour.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnRetour.Location = new Point(882, 605);
             btnRetour.Name = "btnRetour";
             btnRetour.Size = new Size(190, 35);

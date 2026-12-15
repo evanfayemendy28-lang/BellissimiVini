@@ -18,10 +18,33 @@ namespace BellissimiVini.view
             BackgroundImageLayout = ImageLayout.Zoom;
             InitializeComponent();
             viewModel = statistiqueViewModel;
+            Resize += (_, _) => RedimensionnerMiseEnPage();
+            RedimensionnerMiseEnPage();
             Load += btnActualiser_Click;
         }
 
-        private void btnActualiser_Click(object sender, EventArgs e)
+        private void RedimensionnerMiseEnPage()
+        {
+            const int marge = 24;
+            const int espace = 20;
+            const int hautGrilles = 167;
+            const int margeBasse = 74;
+
+            int largeurGrille = Math.Max(0, (ClientSize.Width - (marge * 2) - espace) / 2);
+            int hauteurGrille = Math.Max(0, ClientSize.Height - hautGrilles - margeBasse);
+            int positionGrilleDroite = marge + largeurGrille + espace;
+
+            dgvRegions.SetBounds(marge, hautGrilles, largeurGrille, hauteurGrille);
+            dgvTypes.SetBounds(positionGrilleDroite, hautGrilles, largeurGrille, hauteurGrille);
+            lblValeurTotale.Left = positionGrilleDroite;
+            lblType.Left = positionGrilleDroite;
+
+            int positionBoutons = ClientSize.Height - btnRetour.Height - 15;
+            btnRetour.Top = positionBoutons;
+            btnActualiser.Location = new Point(btnRetour.Right + 17, positionBoutons);
+        }
+
+        private void btnActualiser_Click(object? sender, EventArgs e)
         {
             viewModel.ChargerStatistique();
 

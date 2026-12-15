@@ -25,7 +25,19 @@ namespace BellissimiVini.view
             dgvBouteille.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvBouteille.RowHeadersVisible = false;
             dgvBouteille.SelectionChanged += dgvBouteille_SelectionChanged;
-            Load += (_, _) => ChargerDonnees();
+            Resize += (_, _) => RedimensionnerGrille();
+            Load += (_, _) =>
+            {
+                ChargerDonnees();
+                RedimensionnerGrille();
+            };
+        }
+
+        private void RedimensionnerGrille()
+        {
+            dgvBouteille.Width = Math.Max(
+                0,
+                gbStock.Left - dgvBouteille.Left - 20);
         }
 
         private void cbVin_SelectedIndexChanged(object sender, EventArgs e)
