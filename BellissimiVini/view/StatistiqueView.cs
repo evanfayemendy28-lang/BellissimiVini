@@ -40,6 +40,7 @@ namespace BellissimiVini.view
             lblType.Left = positionGrilleDroite;
 
             int positionBoutons = ClientSize.Height - btnRetour.Height - 15;
+            btnQuitter.Top = positionBoutons;
             btnRetour.Top = positionBoutons;
             btnActualiser.Location = new Point(btnRetour.Right + 17, positionBoutons);
         }
@@ -66,6 +67,11 @@ namespace BellissimiVini.view
         private void btnRetour_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void btnQuitter_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

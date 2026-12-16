@@ -42,6 +42,7 @@
             lblAideSortie = new Label();
             label1 = new Label();
             btnRetour = new Button();
+            btnQuitter = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvBouteille).BeginInit();
             gbStock.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudQuantite).BeginInit();
@@ -195,7 +196,7 @@
             // btnRetour
             // 
             btnRetour.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnRetour.Location = new Point(882, 605);
+            btnRetour.Location = new Point(882, 560);
             btnRetour.Name = "btnRetour";
             btnRetour.Size = new Size(190, 35);
             btnRetour.TabIndex = 5;
@@ -203,18 +204,31 @@
             btnRetour.UseVisualStyleBackColor = true;
             btnRetour.Click += btnRetour_Click;
             // 
+            // btnQuitter
+            // 
+            btnQuitter.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnQuitter.Location = new Point(882, 605);
+            btnQuitter.Name = "btnQuitter";
+            btnQuitter.Size = new Size(190, 35);
+            btnQuitter.TabIndex = 6;
+            btnQuitter.Text = "Quitter";
+            btnQuitter.UseVisualStyleBackColor = true;
+            btnQuitter.Click += btnQuitter_Click;
+            // 
             // GestionBouteillesView
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = Properties.Resources.fond_projet_vin;
             ClientSize = new Size(1084, 661);
+            Controls.Add(btnQuitter);
             Controls.Add(btnRetour);
             Controls.Add(label1);
             Controls.Add(lblAideSortie);
             Controls.Add(gbStock);
             Controls.Add(dgvBouteille);
             Controls.Add(lblTitre);
+            FormBorderStyle = FormBorderStyle.None;
             MinimumSize = new Size(900, 600);
             Name = "GestionBouteillesView";
             StartPosition = FormStartPosition.CenterParent;
@@ -244,5 +258,6 @@
         private Button btnRetour;
         private ComboBox cbEmplacement;
         private ComboBox cbVin;
+        private Button btnQuitter;
     }
 }

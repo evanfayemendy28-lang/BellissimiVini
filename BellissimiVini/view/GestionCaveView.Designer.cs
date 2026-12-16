@@ -45,6 +45,7 @@
             btnSupprimer = new Button();
             lblMessage = new Label();
             btnRetour = new Button();
+            btnQuitter = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvEmplacement).BeginInit();
             gbDetails.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudCapacite).BeginInit();
@@ -239,6 +240,17 @@
             btnRetour.UseVisualStyleBackColor = true;
             btnRetour.Click += btnRetour_Click;
             // 
+            // btnQuitter
+            // 
+            btnQuitter.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnQuitter.Location = new Point(747, 605);
+            btnQuitter.Name = "btnQuitter";
+            btnQuitter.Size = new Size(155, 35);
+            btnQuitter.TabIndex = 12;
+            btnQuitter.Text = "Quitter";
+            btnQuitter.UseVisualStyleBackColor = true;
+            btnQuitter.Click += btnQuitter_Click;
+            // 
             // GestionCaveView
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -246,6 +258,7 @@
             BackgroundImage = Properties.Resources.fond_projet_vin;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1084, 661);
+            Controls.Add(btnQuitter);
             Controls.Add(btnSupprimer);
             Controls.Add(btnRetour);
             Controls.Add(lblMessage);
@@ -253,6 +266,7 @@
             Controls.Add(dgvEmplacement);
             Controls.Add(btnGestionBouteilles);
             Controls.Add(lblTitre);
+            FormBorderStyle = FormBorderStyle.None;
             MinimumSize = new Size(900, 600);
             Name = "GestionCaveView";
             StartPosition = FormStartPosition.CenterParent;
@@ -287,5 +301,6 @@
         private Button btnSupprimer;
         private Label lblMessage;
         private Button btnRetour;
+        private Button btnQuitter;
     }
 }

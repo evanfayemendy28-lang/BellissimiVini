@@ -199,5 +199,10 @@ namespace BellissimiVini.view
             gestionBouteillesView.ShowDialog(this);
             ChargerDonnees();
         }
+
+        private void btnQuitter_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
     }
 }

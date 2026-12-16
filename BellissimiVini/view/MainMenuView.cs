@@ -69,15 +69,8 @@ public partial class MainMenuView : Form
 
     private void btn_statistic_Click(object sender, EventArgs e)
     {
-        var statistiqueView = new StatistiqueView(_statistiqueViewModel);
-        statistiqueView.FormClosed += (_, _) =>
-        {
-            Show();
-            Activate();
-        };
-
-        Hide();
-        statistiqueView.Show(this);
+        using var statistiqueView = new StatistiqueView(_statistiqueViewModel);
+        statistiqueView.ShowDialog(this);
     }
 
     private void btn_gestion_comptes_Click(object sender, EventArgs e)
@@ -87,18 +80,11 @@ public partial class MainMenuView : Form
 
     private void btn_gestion_Click(object sender, EventArgs e)
     {
-        var gestionCaveView = new GestionCaveView(
+        using var gestionCaveView = new GestionCaveView(
             _emplacementViewModel,
             _bouteilleViewModel,
             _idUtilisateur);
-        gestionCaveView.FormClosed += (_, _) =>
-        {
-            Show();
-            Activate();
-        };
-
-        Hide();
-        gestionCaveView.Show(this);
+        gestionCaveView.ShowDialog(this);
     }
 }
 

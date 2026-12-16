@@ -167,5 +167,10 @@ namespace BellissimiVini.view
             btnSortie.Enabled = _stockSelectionne != null
                 && nudQuantite.Value <= (_stockSelectionne?.Quantite ?? 0);
         }
+
+        private void btnQuitter_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
     }
 }

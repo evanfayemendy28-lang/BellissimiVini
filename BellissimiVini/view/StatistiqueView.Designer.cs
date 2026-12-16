@@ -38,6 +38,7 @@
             dgvTypes = new DataGridView();
             btnRetour = new Button();
             btnActualiser = new Button();
+            btnQuitter = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvRegions).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvTypes).BeginInit();
             SuspendLayout();
@@ -125,7 +126,7 @@
             // btnRetour
             // 
             btnRetour.AutoSize = true;
-            btnRetour.Location = new Point(25, 613);
+            btnRetour.Location = new Point(180, 613);
             btnRetour.Name = "btnRetour";
             btnRetour.Size = new Size(138, 33);
             btnRetour.TabIndex = 7;
@@ -136,13 +137,24 @@
             // btnActualiser
             // 
             btnActualiser.AutoSize = true;
-            btnActualiser.Location = new Point(180, 613);
+            btnActualiser.Location = new Point(335, 613);
             btnActualiser.Name = "btnActualiser";
-            btnActualiser.Size = new Size(118, 33);
+            btnActualiser.Size = new Size(138, 33);
             btnActualiser.TabIndex = 8;
             btnActualiser.Text = "Actualiser";
             btnActualiser.UseVisualStyleBackColor = true;
             btnActualiser.Click += btnActualiser_Click;
+            // 
+            // btnQuitter
+            // 
+            btnQuitter.AutoSize = true;
+            btnQuitter.Location = new Point(25, 613);
+            btnQuitter.Name = "btnQuitter";
+            btnQuitter.Size = new Size(138, 33);
+            btnQuitter.TabIndex = 9;
+            btnQuitter.Text = "Quitter";
+            btnQuitter.UseVisualStyleBackColor = true;
+            btnQuitter.Click += btnQuitter_Click;
             // 
             // StatistiqueView
             // 
@@ -150,7 +162,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
-            ClientSize = new Size(1084, 661);
+            ClientSize = new Size(1100, 700);
+            Controls.Add(btnQuitter);
             Controls.Add(btnActualiser);
             Controls.Add(btnRetour);
             Controls.Add(dgvTypes);
@@ -160,6 +173,7 @@
             Controls.Add(lblValeurTotale);
             Controls.Add(lblNbBouteilles);
             Controls.Add(lblTitre);
+            FormBorderStyle = FormBorderStyle.None;
             MinimumSize = new Size(1100, 700);
             Name = "StatistiqueView";
             StartPosition = FormStartPosition.CenterParent;
@@ -182,5 +196,6 @@
         private DataGridView dgvTypes;
         private Button btnRetour;
         private Button btnActualiser;
+        private Button btnQuitter;
     }
 }
