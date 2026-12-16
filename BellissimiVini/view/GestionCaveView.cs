@@ -196,7 +196,12 @@ namespace BellissimiVini.view
         private void OuvrirGestionBouteilles()
         {
             using var gestionBouteillesView = new GestionBouteillesView(_bouteilleViewModel, _idUtilisateur);
-            gestionBouteillesView.ShowDialog(this);
+            gestionBouteillesView.FormClosed += (_, _) =>
+            {
+                Show();
+                Activate();
+            };
+            gestionBouteillesView.Show(this);
             ChargerDonnees();
         }
 
